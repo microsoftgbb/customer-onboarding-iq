@@ -1447,8 +1447,13 @@ class ReadinessTests(unittest.TestCase):
 
 SEARCH_URL = ("https://management.azure.com/subscriptions/sub/resourceGroups/rg/providers/Microsoft.Search"
               "/searchServices/srch-demo?api-version=2026-09-01-preview")
-OFFERINGS = {"regions": [{"regionName": "centralus", "skus": [{"name": "basic"}, {"name": "serverless"}]},
-                         {"regionName": "westeurope", "skus": [{"name": "basic"}]}]}
+def offered(*names):
+    """The live fetchOfferings nesting: each entry holds its limits and a `sku` object that carries the name."""
+    return [{"limits": {"replicas": 1}, "sku": {"name": name}} for name in names]
+
+
+OFFERINGS = {"regions": [{"regionName": "centralus", "skus": offered("basic", "serverless")},
+                         {"regionName": "westeurope", "skus": offered("basic")}]}
 
 
 def search_service(principal=None, state="Succeeded", status="running"):
@@ -1583,6 +1588,13 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(deploy.check_search_tier(ctx, "sub", {"location": "centralus", "search_location": "westeurope",
                                                                "search_sku": "basic"}),
                          "Search basic offered in westeurope")
+
+    def test_offerings_without_readable_sku_names_are_unverified_not_a_block(self):
+        flat = {"regions": [{"regionName": "centralus", "skus": [{"name": "basic"}]}]}
+        ctx = self.search_context(FakeHttp(), [(az_rest("fetchOfferings"), deploy.Result(0, json.dumps(flat)))])
+        self.assertEqual(deploy.check_search_tier(ctx, "sub", {"location": "centralus", "search_location": None,
+                                                               "search_sku": "basic"}),
+                         "Search basic in centralus unverified")
 
     def test_the_serverless_feature_is_registered_only_with_its_explicit_flag(self):
         feature = {"state": "NotRegistered"}
