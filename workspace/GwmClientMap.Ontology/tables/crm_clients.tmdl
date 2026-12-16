@@ -1,0 +1,26 @@
+table crm_clients
+	lineageTag: 836b9f7a-09a6-4410-82ed-21965817bc2c
+
+	column client_id
+		dataType: string
+		sourceColumn: client_id
+
+	column full_name
+		dataType: string
+		sourceColumn: full_name
+
+	column client_segment
+		dataType: string
+		sourceColumn: client_segment
+
+	column domicile_country
+		dataType: string
+		sourceColumn: domicile_country
+
+	column relationship_manager
+		dataType: string
+		sourceColumn: relationship_manager
+
+	column booking_centre
+		dataType: string
+		sourceColumn: booking_centre

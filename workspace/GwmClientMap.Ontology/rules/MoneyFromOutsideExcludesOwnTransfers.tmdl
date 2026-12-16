@@ -1,0 +1,31 @@
+rule MoneyFromOutsideExcludesOwnTransfers
+	statement: Money from outside is every payment into one of the client's accounts except an own transfer from another account that the same client holds; a transfer still counts for a holder who doesn't hold the sending account. ClientReceipt records the result in CountsAsMoneyFromOutside and Reason, so a client's money from outside is the sum of AmountChf over the client's ClientReceipt rows where CountsAsMoneyFromOutside is true.
+	lineageTag: 2126571c-4120-44e1-9ec5-bb1438eb2784
+
+	ruleReferencedEntity Payment
+		propertyScope: specific
+
+		ruleReferencedProperty SenderType
+
+		ruleReferencedProperty SenderOrganisationId
+
+		ruleReferencedProperty SenderAccountId
+
+	ruleReferencedEntity ClientReceipt
+		propertyScope: specific
+
+		ruleReferencedProperty ClientId
+
+		ruleReferencedProperty SenderName
+
+		ruleReferencedProperty AmountChf
+
+		ruleReferencedProperty CountsAsMoneyFromOutside
+
+		ruleReferencedProperty Reason
+
+	ruleReferencedRelationship 'Transferred From Account'
+
+	ruleReferencedRelationship 'Sent By Organisation'
+
+	ruleReferencedRelationship 'Receipt For Payment'

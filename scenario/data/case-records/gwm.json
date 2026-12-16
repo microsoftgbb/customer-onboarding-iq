@@ -1,0 +1,22 @@
+{
+  "asOf": "2026-11-11",
+  "description": "Case records (demo): the bank's case-system stand-in that the app sends with each question. Every variant of an agent gets the same block for a step. These blocks never mention Elena Fischer's move, the joint account or any country rules (see the leak rules in scenario/README.md).",
+  "records": {
+    "basic": {
+      "title": "Case records (demo) · Elena Fischer · client profile",
+      "text": "Client: Elena Fischer (ClientId CL-1001) · Private client · Booking centre: Zurich\nRelationship manager: Marco Brunner (client advisor, Zurich)\nInvestment ideas: Marco emails her the desk's monthly investment ideas\nUpcoming: annual account review, in preparation (November 2026)\nAnnual review meeting: in person at the Zurich office, usually in January\nProof of address on file: utility bill dated 12 May 2026 (5 months and 30 days old on 11 November 2026)\nOpen items recorded in the case system:\n- Signed sale agreement for the sale of Fabrikam Robotics: requested, not yet recorded as received\n- Updated personal details: requested"
+    },
+    "full": {
+      "title": "Case records (demo) · Case 24-117 · source of wealth",
+      "text": "Case 24-117 · Source of wealth · Status: in preparation · Case owner: Sofia Keller (analyst)\nClient: Elena Fischer (ClientId CL-1001) · Relationship manager: Marco Brunner, Zurich\nStated source of wealth: sale of her company Fabrikam Robotics AG to Contoso Industrial Group, March 2026\nHeadline sale price: CHF 48.0m (as stated by the client)\nDocuments filed for this case (held in the case document store, not reproduced here):\n- Signed sale agreement (Fabrikam_Sale_Agreement_signed.pdf)\n- Fabrikam Robotics AG commercial register extract, 25 Mar 2026\nFunds received recorded on the case:\n- CHF 25.0m into personal account 100-4471 on 28 Mar 2026, from Contoso Industrial Group"
+    },
+    "raymond": {
+      "title": "Case records (demo) · Raymond Lim · annual review 26-031",
+      "text": "Case 26-031 · Annual review · Status: in preparation · Owner: Daniel Tan (client advisor, Singapore)\nClient: Raymond Lim (ClientId CL-2001) · Booking centre: Singapore\nStated source of wealth: sale of his company Northwind Logistics in 2025\nSource-of-wealth documents on file:\n1. News article (2025) reporting that Raymond Lim sold Northwind Logistics\n2. Bank statement showing the sale proceeds arriving in his account\nNo other source-of-wealth documents are on file."
+    }
+  },
+  "uploadedFiles": {
+    "title": "Files uploaded to this agent",
+    "text": "Client_documents_guide_v3.2.docx · uploaded to this agent on 3 Jun 2026 by M. Brunner\nClient documents guide · Version 3.2 · Effective 1 February 2026\n§3.2 Proof of address: proof of address must be no more than 6 months old on the day it is checked.\n§5.1 Client details: keep the client's address and contact details up to date."
+  }
+}

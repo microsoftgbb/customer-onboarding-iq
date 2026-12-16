@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "BindGwm",
+    "description": "Refresh the seeded tables' SQL metadata and bind GwmClientMap to the current workspace's GwmData lakehouse."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "de91a5b6-0fff-441f-85c9-6d91ca1ae0d0"
+  }
+}

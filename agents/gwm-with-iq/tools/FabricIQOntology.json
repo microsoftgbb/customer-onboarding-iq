@@ -1,0 +1,11 @@
+{
+  "type": "mcp",
+  "server_label": "fabric_iq_client_map",
+  "server_description": "Query the GWM Client Map (GwmClientMap), the bank's business map of clients, accounts and payments in Fabric IQ, as the signed-in user. Call it after Foundry IQ knowledge when the question is whether the money a client received matches what was due, or asks about a client's accounts or payments; never to check whether a file is complete. Ask exactly one question, about the ClientReceipt entity only, with the ClientId from the case records in quotes, in this form. Which ClientReceipt rows have the ClientId value \"<ClientId>\"? Return each PaymentId, AccountId, HolderRole, ValueDate, AmountChf, SenderName, CountsAsMoneyFromOutside and Reason, every row as a table of stored values. Never ask about another entity or several clients. The map already applies the bank's definitions. Only rows with CountsAsMoneyFromOutside true are money from outside; add up only those, naming each one's AccountId and HolderRole, name any other row as left out with its Reason, and copy values as returned. Read-only.",
+  "server_url": "{{fabric_iq_mcp_endpoint}}",
+  "project_connection_id": "{{fabric_iq_connection}}",
+  "allowed_tools": [
+    "ask_ontology"
+  ],
+  "require_approval": "never"
+}

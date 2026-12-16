@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Ontology",
+    "displayName": "GwmClientMap",
+    "description": "The GWM Client Map: clients, cases, accounts and their holders, incoming payments, organisations and the derived ClientReceipt rows, with the receipt definitions as rules. BindGwm binds it."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c649eb75-4322-40c6-9ed8-07e9f7644217"
+  }
+}

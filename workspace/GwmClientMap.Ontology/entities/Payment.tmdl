@@ -1,0 +1,63 @@
+/// An incoming payment credited to an account, with its value date, amount in CHF and sender: an organisation, or another account at the bank for an own transfer.
+entity Payment
+	lineageTag: 412c6ebd-daca-4b82-8a29-0704f6f9967b
+	backingTable: payments_incoming
+	keyProperty: PaymentId
+
+	/// Stable payment key.
+	property PaymentId
+		dataType: string
+		lineageTag: 522f4d00-2fba-4c71-8901-53ef2ee02f4f
+		backingConfiguration
+			valueColumn: payments_incoming.payment_id
+
+	/// The account the payment was received into.
+	property AccountId
+		dataType: string
+		lineageTag: 360750ed-60c4-4452-b8f9-5e0989cbf660
+		backingConfiguration
+			valueColumn: payments_incoming.account_id
+
+	/// Value date of the payment.
+	property ValueDate
+		dataType: dateTime
+		lineageTag: c1fb20d2-fcc5-4570-a056-b938ea308723
+		backingConfiguration
+			valueColumn: payments_incoming.value_date
+
+	/// Amount credited, in Swiss francs (CHF).
+	property AmountChf
+		dataType: double
+		lineageTag: 88899a4a-ce0d-4dac-bdcf-23c7b6c00a87
+		backingConfiguration
+			valueColumn: payments_incoming.amount_chf
+
+	/// Who sent the payment. Values: organisation, own_account.
+	property SenderType
+		dataType: string
+		lineageTag: 8b723c79-f14f-4036-a6d3-8aba0c1925d0
+		backingConfiguration
+			valueColumn: payments_incoming.sender_type
+
+	/// The sending organisation, when the sender is an organisation; otherwise empty.
+	property SenderOrganisationId
+		dataType: string
+		lineageTag: 3bfe8d78-44d2-4e1e-9b59-8a2974943725
+		backingConfiguration
+			valueColumn: payments_incoming.sender_organisation_id
+
+	/// The sending account at the bank, for a transfer from an own account; otherwise empty.
+	property SenderAccountId
+		dataType: string
+		lineageTag: e4f99cfd-ef7c-4e71-9836-201e66fe6ada
+		backingConfiguration
+			valueColumn: payments_incoming.sender_account_id
+
+	/// The payment reference as received.
+	property PaymentReference
+		dataType: string
+		lineageTag: 9fef914e-4609-443d-9629-118e3d00690e
+		backingConfiguration
+			valueColumn: payments_incoming.payment_reference
+
+	annotation BootstrapBinding = gwm-v1

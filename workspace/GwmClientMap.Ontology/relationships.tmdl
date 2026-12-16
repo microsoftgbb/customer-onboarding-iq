@@ -1,0 +1,53 @@
+relationship crm_cases_client_id
+	fromCardinality: many
+	toCardinality: one
+	fromColumn: crm_cases.client_id
+	toColumn: crm_clients.client_id
+
+relationship core_account_holders_client_id
+	fromCardinality: many
+	toCardinality: one
+	fromColumn: core_account_holders.client_id
+	toColumn: crm_clients.client_id
+
+relationship core_account_holders_account_id
+	fromCardinality: many
+	toCardinality: one
+	fromColumn: core_account_holders.account_id
+	toColumn: core_accounts.account_id
+
+relationship payments_incoming_account_id
+	fromCardinality: many
+	toCardinality: one
+	fromColumn: payments_incoming.account_id
+	toColumn: core_accounts.account_id
+
+relationship payments_incoming_sender_organisation_id
+	fromCardinality: many
+	toCardinality: one
+	fromColumn: payments_incoming.sender_organisation_id
+	toColumn: ref_organisations.organisation_id
+
+relationship payments_incoming_sender_account_id
+	fromCardinality: many
+	toCardinality: one
+	fromColumn: payments_incoming.sender_account_id
+	toColumn: core_accounts.account_id
+
+relationship client_receipts_client_id
+	fromCardinality: many
+	toCardinality: one
+	fromColumn: client_receipts.client_id
+	toColumn: crm_clients.client_id
+
+relationship client_receipts_account_id
+	fromCardinality: many
+	toCardinality: one
+	fromColumn: client_receipts.account_id
+	toColumn: core_accounts.account_id
+
+relationship client_receipts_payment_id
+	fromCardinality: many
+	toCardinality: one
+	fromColumn: client_receipts.payment_id
+	toColumn: payments_incoming.payment_id

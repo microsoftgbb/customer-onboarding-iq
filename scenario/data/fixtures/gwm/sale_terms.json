@@ -1,0 +1,23 @@
+{
+  "contract": "coiq.gwm-tables.v1",
+  "catalog": "sale_terms",
+  "as_of_date": "2026-11-11",
+  "marker": "SYNTHETIC DEMO DATA - fictional Woodgrove clients, cases, accounts, payments and organisations.",
+  "description": "The signed sale agreement's terms behind case 24-117: the headline price and each deduction with its section. gwm.receipts.amount_due computes the amount due to the seller at completion; the agreement document in the knowledge corpus states the same terms.",
+  "rows": [
+    {
+      "case_id": "24-117",
+      "agreement_doc_id": "SPA-24-117",
+      "company": "Fabrikam Robotics AG",
+      "buyer": "Contoso Industrial Group",
+      "seller": "Elena Fischer",
+      "price_chf": "48000000.00",
+      "deductions": [
+        {"section": "§2.5", "description": "Fees", "amount_chf": "2300000.00"},
+        {"section": "§3.4", "description": "Company debt repaid", "amount_chf": "3800000.00"},
+        {"section": "§3.6", "description": "Held back until March 2027", "amount_chf": "4800000.00"},
+        {"section": "§4.1", "description": "Staff bonus pool", "amount_chf": "5900000.00"}
+      ]
+    }
+  ]
+}

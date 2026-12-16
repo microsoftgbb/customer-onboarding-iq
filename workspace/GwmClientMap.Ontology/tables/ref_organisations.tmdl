@@ -1,0 +1,18 @@
+table ref_organisations
+	lineageTag: 5a3cd1ee-c1ff-4751-b1fe-2c9227c39635
+
+	column organisation_id
+		dataType: string
+		sourceColumn: organisation_id
+
+	column name
+		dataType: string
+		sourceColumn: name
+
+	column country
+		dataType: string
+		sourceColumn: country
+
+	column relationship_note
+		dataType: string
+		sourceColumn: relationship_note

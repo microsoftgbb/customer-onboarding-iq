@@ -1,0 +1,32 @@
+rule ClientAccountsIncludeJointHolders
+	statement: A client's accounts are every account the client holds, as main holder or as joint holder, so a payment into a joint account counts for each of its holders; ClientReceipt has one row per payment and holder of the receiving account, with that holder's role.
+	lineageTag: d22a3df4-79e4-4704-9a31-cdc4052684a0
+
+	ruleReferencedEntity Client
+		propertyScope: specific
+
+		ruleReferencedProperty ClientId
+
+	ruleReferencedEntity Account
+		propertyScope: specific
+
+		ruleReferencedProperty AccountId
+
+		ruleReferencedProperty AccountType
+
+		ruleReferencedProperty MainHolderClientId
+
+	ruleReferencedEntity ClientReceipt
+		propertyScope: specific
+
+		ruleReferencedProperty ClientId
+
+		ruleReferencedProperty AccountId
+
+		ruleReferencedProperty HolderRole
+
+	ruleReferencedRelationship 'Holds Account'
+
+	ruleReferencedRelationship 'Receipt For Client'
+
+	ruleReferencedRelationship 'Receipt For Account'

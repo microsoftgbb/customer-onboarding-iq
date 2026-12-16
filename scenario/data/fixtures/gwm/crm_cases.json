@@ -1,0 +1,10 @@
+{
+  "contract": "coiq.gwm-tables.v1",
+  "table": "crm_cases",
+  "as_of_date": "2026-11-11",
+  "marker": "SYNTHETIC DEMO DATA - fictional Woodgrove clients, cases, accounts, payments and organisations.",
+  "rows": [
+    {"case_id": "24-117", "client_id": "CL-1001", "case_type": "source_of_wealth", "case_owner": "Sofia Keller", "status": "in_preparation", "opened_on": "2026-10-01", "summary": "Source-of-wealth evidence for the sale of Fabrikam Robotics AG to Contoso Industrial Group in March 2026."},
+    {"case_id": "26-031", "client_id": "CL-2001", "case_type": "annual_review", "case_owner": "Daniel Tan", "status": "in_preparation", "opened_on": "2026-10-26", "summary": "Annual review; stated source of wealth: the sale of Northwind Logistics in 2025."}
+  ]
+}

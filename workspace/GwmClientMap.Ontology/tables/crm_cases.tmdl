@@ -1,0 +1,30 @@
+table crm_cases
+	lineageTag: 3bf89414-eb4e-4aa6-ad0a-9c587fad6cf9
+
+	column case_id
+		dataType: string
+		sourceColumn: case_id
+
+	column client_id
+		dataType: string
+		sourceColumn: client_id
+
+	column case_type
+		dataType: string
+		sourceColumn: case_type
+
+	column case_owner
+		dataType: string
+		sourceColumn: case_owner
+
+	column status
+		dataType: string
+		sourceColumn: status
+
+	column opened_on
+		dataType: dateTime
+		sourceColumn: opened_on
+
+	column summary
+		dataType: string
+		sourceColumn: summary

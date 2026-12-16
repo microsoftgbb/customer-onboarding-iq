@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "GwmData",
+    "description": "Synthetic Woodgrove GWM client-map tables and the governed knowledge documents under Files/gwm. SeedGwm populates them, not Git."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "51280364-9aec-4532-8865-f810ed8b8f7b"
+  }
+}

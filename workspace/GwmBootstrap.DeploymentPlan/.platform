@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DeploymentPlan",
+    "displayName": "GwmBootstrap",
+    "description": "Seed the GWM client map in DEV/TEST, deploy GwmClientMap, bind it to the current workspace and verify the lakehouse."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "aae322b9-9cc5-46a0-8ed5-c9fd8e6a8787"
+  }
+}

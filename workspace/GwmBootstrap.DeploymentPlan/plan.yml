@@ -1,0 +1,49 @@
+$schema: https://developer.microsoft.com/json-schemas/fabric/item/deploymentPlan/definition/plan/1.0.0/schema.json
+version: 1.0.0
+groups:
+  - name: GwmData
+    logicalId: 51280364-9aec-4532-8865-f810ed8b8f7b
+  - name: SeedGwm
+    logicalId: c348d177-d370-41af-af8f-33d1eaa6752c
+    dependsOn:
+      - groupName: GwmData
+    postActions:
+      - name: Seed the GWM client map
+        job:
+          type: Execute
+          logicalId: c348d177-d370-41af-af8f-33d1eaa6752c
+          parameters:
+            - name: lakehouse_name
+              value: GwmData
+            - name: allow_other_workspaces
+              value: false
+  - name: GwmClientMap
+    logicalId: c649eb75-4322-40c6-9ed8-07e9f7644217
+    dependsOn:
+      - groupName: SeedGwm
+  - name: BindGwm
+    logicalId: de91a5b6-0fff-441f-85c9-6d91ca1ae0d0
+    dependsOn:
+      - groupName: GwmClientMap
+    postActions:
+      - name: Bind the GWM client map
+        job:
+          type: Execute
+          logicalId: de91a5b6-0fff-441f-85c9-6d91ca1ae0d0
+          parameters:
+            - name: lakehouse_name
+              value: GwmData
+            - name: ontology_name
+              value: GwmClientMap
+  - name: VerifyGwm
+    logicalId: 0bac5758-5761-4372-ace0-194dac4cf3cf
+    dependsOn:
+      - groupName: BindGwm
+    postActions:
+      - name: Verify the GwmData lakehouse
+        job:
+          type: Execute
+          logicalId: 0bac5758-5761-4372-ace0-194dac4cf3cf
+          parameters:
+            - name: lakehouse_name
+              value: GwmData

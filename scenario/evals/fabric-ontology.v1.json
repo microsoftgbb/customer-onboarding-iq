@@ -1,0 +1,33 @@
+{
+  "format": "coiq.fabric-questions.v1",
+  "description": "The canonical Fabric IQ question for the seeded GWM baseline: the client map's ClientReceipt rows for Elena Fischer (CL-1001). It is the runner's readiness question (deploy.py SCENARIO.ontology_question), asked of the live GwmClientMap through the check-only ontology knowledge base, never through gwm-knowledge. Prove it live with deploy.py up --through verify; add --ontology-question \"<question>\" --expect \"<fact>\" for any further expected fact. The facts must appear in the live fabricOntology source data; this file alone proves nothing about live retrieval. 'sources' names the derived rows that ground each fact. The ClientId value is quoted in the question: unquoted, Fabric sometimes read such values as empty. The agent's Fabric IQ tool asks the same entity by ClientId, with more properties (agents/gwm-with-iq/tools/FabricIQOntology.json).",
+  "as_of_date": "2026-11-11",
+  "state": "baseline",
+  "questions": [
+    {
+      "id": "client-receipts",
+      "question": "Using the live GwmClientMap, which ClientReceipt rows have the ClientId value \"CL-1001\"? Return each PaymentId, AccountId, HolderRole, AmountChf and CountsAsMoneyFromOutside.",
+      "expect": [
+        "PAY-0328-01",
+        "PAY-0328-02",
+        "PAY-0415-01",
+        "100-4471",
+        "100-5820",
+        "joint"
+      ],
+      "sources": [
+        {
+          "table": "client_receipts",
+          "where": {
+            "client_id": "CL-1001"
+          },
+          "columns": [
+            "payment_id",
+            "account_id",
+            "holder_role"
+          ]
+        }
+      ]
+    }
+  ]
+}

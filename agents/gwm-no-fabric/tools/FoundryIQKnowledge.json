@@ -1,0 +1,11 @@
+{
+  "type": "mcp",
+  "server_label": "foundry_iq_knowledge",
+  "server_description": "Retrieve cited passages from the bank's approved documents, not the web. The knowledge base holds bank instructions, shared definitions (including the glossary and the Evidence guide), approved review lessons, case files and, when connected, country guides; archived and draft documents are not in it. Call it for a client's documents, the bank's rules, what an advisor may do for a client, case evidence and whether the evidence in a client's file is complete, with one question that names what you need and each document the case records list. Cite each document's title, version and section, taken from the passage text, and name the document inline in the answer, because the result can omit citation markers. The Cross-Border team owns the country guides. If no approved country guide for a client's country comes back, say you don't have an approved country guide for that country, so you can't confirm the rules, and recommend checking with the Cross-Border team.",
+  "server_url": "{{knowledge_base_mcp_endpoint}}",
+  "project_connection_id": "{{knowledge_base_connection}}",
+  "allowed_tools": [
+    "knowledge_base_retrieve"
+  ],
+  "require_approval": "never"
+}

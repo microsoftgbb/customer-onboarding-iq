@@ -1,0 +1,11 @@
+{
+  "type": "mcp",
+  "server_label": "work_iq_mail",
+  "server_description": "Read the signed-in user's own Outlook mail through Work IQ, read-only: what the team already knows about a client and the client's own news, plans and dates. Call fetch once, with entityUrls holding exactly this one path for the client's full name: /me/messages?$search=\"<full name>\"&$select=subject,from,receivedDateTime,webLink,body&$top=10 Never fetch another path, and never ask it to send, reply, schedule or change anything. For each message use its subject, its sender or the author it names, the date its content states and its webLink. Date each fact by the date the content states, such as the day of a call or of a received document, rather than the received time, and name the author the content gives.",
+  "server_url": "{{work_iq_mail_mcp_endpoint}}",
+  "project_connection_id": "{{work_iq_mail_connection}}",
+  "allowed_tools": [
+    "fetch"
+  ],
+  "require_approval": "never"
+}

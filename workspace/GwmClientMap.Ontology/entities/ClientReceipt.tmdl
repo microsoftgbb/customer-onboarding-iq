@@ -1,0 +1,77 @@
+/// What a client received: one row per incoming payment into an account the client holds as main or joint holder, with the client's role, the sender, the amount in CHF and whether it counts as money from outside. Ask for a client's ClientReceipt rows by ClientId.
+entity ClientReceipt
+	lineageTag: f581b455-1eee-4a42-8444-e5d3ecbaeb5b
+	backingTable: client_receipts
+	keyProperty: ReceiptId
+
+	/// Stable receipt key, the client ID and the payment ID.
+	property ReceiptId
+		dataType: string
+		lineageTag: f5293498-6c9c-4579-97d5-5f3a1b58b4cc
+		backingConfiguration
+			valueColumn: client_receipts.receipt_id
+
+	/// The client who holds the receiving account.
+	property ClientId
+		dataType: string
+		lineageTag: cfb6df9d-83a3-436e-ab2a-e456cde643dc
+		backingConfiguration
+			valueColumn: client_receipts.client_id
+
+	/// The account the payment was received into.
+	property AccountId
+		dataType: string
+		lineageTag: 6642a022-83aa-424a-a4c6-3aa303c432c0
+		backingConfiguration
+			valueColumn: client_receipts.account_id
+
+	/// The client's role on the receiving account. Values: main, joint.
+	property HolderRole
+		dataType: string
+		lineageTag: 93bb7f02-ef52-4ec3-887d-b8998d0f2413
+		backingConfiguration
+			valueColumn: client_receipts.holder_role
+
+	/// The incoming payment.
+	property PaymentId
+		dataType: string
+		lineageTag: c430feb1-6ead-431b-84a1-ebd6e0c29fa8
+		backingConfiguration
+			valueColumn: client_receipts.payment_id
+
+	/// Value date of the payment.
+	property ValueDate
+		dataType: dateTime
+		lineageTag: a26abdc3-273a-4a7f-abfb-07a3e529df79
+		backingConfiguration
+			valueColumn: client_receipts.value_date
+
+	/// Amount received, in Swiss francs (CHF).
+	property AmountChf
+		dataType: double
+		lineageTag: 88450646-c3bc-489b-9ee6-b96f7d5f6a37
+		backingConfiguration
+			valueColumn: client_receipts.amount_chf
+
+	/// Who sent the payment: the organisation's name, or the holder's name and account for an own transfer.
+	property SenderName
+		dataType: string
+		lineageTag: 6f808a6e-6d39-4e4b-856f-c694a44371b9
+		backingConfiguration
+			valueColumn: client_receipts.sender_name
+
+	/// True unless the payment is an own transfer from another account the same client holds.
+	property CountsAsMoneyFromOutside
+		dataType: boolean
+		lineageTag: 89f5652b-1b74-4a1f-82cd-17f644bb873c
+		backingConfiguration
+			valueColumn: client_receipts.counts_as_money_from_outside
+
+	/// Why the payment counts as money from outside, or why it doesn't.
+	property Reason
+		dataType: string
+		lineageTag: 0bb2a370-77a0-4a77-88cb-ec8f9360c0b8
+		backingConfiguration
+			valueColumn: client_receipts.reason
+
+	annotation BootstrapBinding = gwm-v1

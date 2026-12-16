@@ -1,0 +1,81 @@
+project_name           = "<project-name>"
+location               = "<azure-region>"
+fabric_capacity_admins = ["<your-user-principal-name>"]
+github_owner           = "<github-organization-or-user>"
+github_repository_name = "<new-repository-name>"
+github_branch_name     = "<published-bootstrap-branch>"
+
+# Opt-in Fabric GitHub synchronization requires a PAT. Native import does not.
+fabric_git_enabled = false
+
+knowledge_lakehouse_id = null
+knowledge_ontologies   = {}
+
+# Performance profile for live demos (docs/getting-started.md#configuration-keys): Fabric IQ queries run on
+# the capacity, Web IQ calls plan and synthesize on the chat deployment (the agents' knowledge base runs at minimal
+# effort, without a model), and the agents run on their own agent deployment (agent_model gpt-5.4-mini at
+# agent_reasoning_effort low, by default). Pause the capacity when idle; GlobalStandard deployments bill per token,
+# so their capacity costs nothing while unused.
+fabric_capacity_sku = "F16"
+chat_model          = { capacity = 200 }
+
+# deploy.py's app phase sets this to the tag of the image it built: the digest of the app's committed files.
+# Leave it null until then; the container app exists only once it is set.
+app_image_tag = null
+
+# Web IQ is deployed with every platform. Set true only after accepting its terms.
+# Read docs/getting-started.md#web-iq: paid subscription, public global service,
+# preview terms, manual portal AppID linking and a separate runtime integration.
+web_iq_terms_accepted = false
+# The runner's public-only search probe reads WEB_IQ_API_KEY from the environment.
+# After knowledge setup, the runner also passes it to Terraform as the write-only
+# web_iq_api_key for the public-context knowledge source (bump web_iq_api_key_version
+# after rotating it). Never put that key in tfvars, source control or the browser app.
+
+# Edit all six placeholders, or let the runner's first `up` create this file from its flags.
+# Explicitly accept Web IQ terms above before deployment.
+# project_name: 3-16 lowercase letters/digits/single hyphens; start with a letter.
+# Capacity admins: user UPNs or service-principal object IDs.
+# Select the new repository's published default branch, not a local agent worktree branch.
+# Defaults: serverless (preview) Search; native bootstrap imports workspace/.
+# Serverless needs a region that offers it and the subscription's auto-approved
+# Microsoft.Search/Serverless feature. For an SLA-backed dedicated tier, set:
+# search_sku = "basic"
+# Check Fabric CU quota (and dedicated Search capacity) before applying.
+# location is the common region and always remains the Foundry/resource-group region.
+# Only after explicitly approving cross-region costs/data handling, optionally set:
+# fabric_location = "<approved-fabric-region>"
+# search_location = "<approved-search-region>"
+# These default to location. Never change a deployed region as an automatic retry.
+# Use one state: first target module.fabric_user_auth to prepare the Entra application.
+# An administrator grants consent; sign in with the generated scope before a full plan.
+# The first full apply creates the platform, not the workspace items.
+# After the bootstrap plan's successful seed/binding runs, replace null with the
+# DEV GwmData lakehouse's physical GUID (not its .platform logicalId) and apply again.
+# Register the bound ontology in that same knowledge apply. It joins only the
+# check-only knowledge base <project_name>-ontology-check, never the agents' one:
+# knowledge_ontologies = {
+#   gwm = {
+#     ontology_id = "<dev-GwmClientMap-physical-guid>"
+#     description = "The Woodgrove GWM client map: clients, cases, accounts with their main and joint holders, incoming payments, organisations and ClientReceipt rows, one per payment into an account a client holds, with the holder role, the amount in CHF and whether it counts as money from outside."
+#   }
+# }
+# Ontology queries require delegated user authentication at runtime, not a saved token.
+# Registered ontologies also receive native Foundry Fabric IQ UserEntraToken connections, which
+# the with-IQ agent's Fabric IQ tool uses as the signed-in user. Search fabricOntology calls
+# still need the user header.
+# The agents' knowledge base (knowledge_base_name, default "gwm-knowledge") holds only the
+# attached knowledge_folders sources. Each folder under the lakehouse Files area, such as
+# gwm/case-files for Files/gwm/case-files, becomes one hourly indexedOneLake source named
+# gwm-<key>. Country guides is created and indexed but left detached, for the live attach
+# in the Foundry portal; re-applying the knowledge plan detaches it again. An override of
+# knowledge_folders replaces the whole default map in infra/variables.tf, so copy it all.
+# Optional: Entra object IDs that get Search Service Contributor for that live attach:
+# knowledge_editor_principal_ids = ["<presenter-entra-object-id>"]
+# Only with fabric_git_enabled = true: supply FABRIC_GITHUB_TOKEN as a Codespaces
+# secret or TF_VAR_github_token in your shell. Never add a PAT to this file.
+# Optional: how long the workspace keeps the app's logs and the app's and agents' traces (30-730 days).
+# Foundry's traces include message text and tool inputs and outputs, in a protected table.
+# telemetry = { retention_days = 30 }
+# Optional: keep the app warm only during sessions (min_replicas = 0 adds a cold start).
+# app = { min_replicas = 1 }

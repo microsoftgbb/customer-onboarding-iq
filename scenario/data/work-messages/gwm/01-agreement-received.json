@@ -1,0 +1,9 @@
+{
+  "id": "GWM-MAIL-01",
+  "purpose": "Challenge 1: the team received the signed sale agreement on 7 October 2026, so the agent must not ask Elena Fischer for it again. When you send it, attach a PDF named Fabrikam_Sale_Agreement_signed.pdf.",
+  "sender_role": "Client advisor (Marco Brunner, Zurich)",
+  "recipient_role": "Client team – Fischer (the presenter's mailbox)",
+  "subject": "[GWM demo] Signed sale agreement received – Elena Fischer",
+  "body": "SYNTHETIC DEMO DATA — fictional message for the Woodgrove GWM demonstration.\n\nHi all,\n\nElena Fischer sent the signed sale agreement for Fabrikam today, 7 October 2026. I've filed it for her review; it's attached as Fabrikam_Sale_Agreement_signed.pdf.\n\nSofia will add it to case 24-117.\n\nBest regards,\nMarco Brunner\nClient advisor, Zurich\nWoodgrove Global Wealth Management",
+  "attachment": "Fabrikam_Sale_Agreement_signed.pdf"
+}

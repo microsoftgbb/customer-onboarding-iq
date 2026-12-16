@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light;
+  --cp-bg: #edf4fa;
+  --cp-bg-elevated: #f7fbff;
+  --cp-surface: #ffffff;
+  --cp-surface-soft: #eaf2fa;
+  --cp-border: #ccdaea;
+  --cp-border-strong: #5f7897;
+  --cp-text: #142b45;
+  --cp-text-muted: #48627e;
+  --cp-text-soft: #526c86;
+  --cp-accent: #08796b;
+  --cp-accent-hover: #065d53;
+  --cp-accent-soft: #e1f4ef;
+  --cp-accent-fg: #ffffff;
+  --cp-success: #127749;
+  --cp-danger: #bd3045;
+  --cp-warning: #986000;
+  --cp-link: #2058c7;
+  --cp-coral: #bc3545;
+  --cp-coral-soft: #fff0ef;
+  --cp-shadow: 0 18px 48px rgba(20, 43, 69, 0.16);
+  --cp-overlay: rgba(237, 244, 250, 0.88);
+  --cp-panel: rgba(255, 255, 255, 0.86);
+  --cp-panel-strong: rgba(255, 255, 255, 0.96);
+  --cp-sheen: rgba(255, 255, 255, 0.55);
+  --cp-highlight: #c4e7df;
+  --cp-rail-bg: #112c46;
+  --cp-rail-surface: #193c59;
+  --cp-rail-border: #416484;
+  --cp-rail-text: #edf6ff;
+  --cp-rail-muted: #b9cee4;
+  --cp-rail-accent: #58e3c3;
+  --cp-rail-accent-fg: #052a23;
+  --cp-rail-accent-soft: #174e51;
+  --cp-quiet: var(--cp-text-muted);
+  --ink: var(--cp-text);
+  --muted: var(--cp-quiet);
+  --line: var(--cp-border);
+  --bg: var(--cp-bg);
+  --navy: var(--cp-text);
+  --blue: var(--cp-accent);
+  --work: #315bc7;
+  --work-soft: #e9efff;
+  --fabric: #08796b;
+  --fabric-soft: #e1f4ef;
+  --foundry: #8440b3;
+  --foundry-soft: #f3eafd;
+  --web: #94601a;
+  --web-soft: #fff1d9;
+  --red: var(--cp-danger);
+  --green: var(--cp-success);
+  --amber: var(--cp-warning);
+  --shadow: 0 5px 0 var(--cp-highlight);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cp-bg: #091827;
+  --cp-bg-elevated: #0d2135;
+  --cp-surface: #122b43;
+  --cp-surface-soft: #18344e;
+  --cp-border: #2b4964;
+  --cp-border-strong: #6a8eab;
+  --cp-text: #eef7ff;
+  --cp-text-muted: #aec5d9;
+  --cp-text-soft: #c3d6e6;
+  --cp-accent: #58e3c3;
+  --cp-accent-hover: #83eed5;
+  --cp-accent-soft: #154b49;
+  --cp-accent-fg: #052a23;
+  --cp-success: #71e6a1;
+  --cp-danger: #ff8b9b;
+  --cp-warning: #ffd18a;
+  --cp-link: #92b8ff;
+  --cp-coral: #ff8b93;
+  --cp-coral-soft: #492d3f;
+  --cp-shadow: 0 18px 48px rgba(2, 12, 24, 0.4);
+  --cp-overlay: rgba(9, 24, 39, 0.88);
+  --cp-panel: rgba(18, 43, 67, 0.9);
+  --cp-panel-strong: rgba(18, 43, 67, 0.97);
+  --cp-sheen: rgba(255, 255, 255, 0.04);
+  --cp-highlight: #19483f;
+  --cp-rail-bg: #07131f;
+  --cp-rail-surface: #102a40;
+  --cp-rail-border: #416484;
+  --work: #9bbaff;
+  --work-soft: #203759;
+  --foundry: #d1a7ff;
+  --foundry-soft: #342b4c;
+  --fabric: #58e3c3;
+  --fabric-soft: #154b49;
+  --web: #ffd18a;
+  --web-soft: #433c2e;
+  --cp-quiet: var(--cp-text-soft);
+}
+
+* { box-sizing: border-box; }
+html { height: 100%; }
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.55 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+#root { height: 100%; }
+
+button, input, select { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+button, a, input, select { outline-offset: 4px; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--cp-accent); }
+button svg { flex-shrink: 0; }
+svg.icon { width: 18px; height: 18px; vertical-align: middle; }
+
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-size: clamp(28px, 3vw, 42px); line-height: 1.16; letter-spacing: -1.3px; }
+h2 { font-size: 25px; line-height: 1.25; letter-spacing: -.6px; }
+h3 { font-size: 16px; line-height: 1.35; }
+h4 { font-size: 14px; }
+p + p { margin-top: 12px; }
+strong { font-weight: 650; }
+small, .small { font-size: 12px; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 700; color: var(--blue); }
+.lead { font-size: 16px; color: var(--muted); max-width: 760px; margin-top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.skip { position: fixed; left: 8px; top: -60px; z-index: 100; background: var(--cp-surface); padding: 12px; }
+.skip:focus { top: 8px; }
+
+/* Shown instead of the app when app/src/config.ts is invalid. */

@@ -1,0 +1,21 @@
+# syntax=docker/dockerfile:1
+# app2: the UI-iteration clone of the GWM walkthrough, built and run exactly like app/ (see Dockerfile).
+FROM node:24-alpine AS build
+ARG NPM_REGISTRY=""
+WORKDIR /src
+COPY package.json package-lock.json ./
+COPY app/package.json app/
+COPY app2/package.json app2/
+RUN npm ci --no-audit --no-fund ${NPM_REGISTRY:+--registry=$NPM_REGISTRY}
+COPY app2/ app2/
+COPY scenario/data/case-records/ scenario/data/case-records/
+RUN npm --workspace app2 run build
+
+FROM gcr.io/distroless/nodejs24-debian13:nonroot
+WORKDIR /srv
+ENV NODE_ENV=production \
+    PORT=8080
+COPY --from=build /src/app2/dist app/dist
+COPY --from=build /src/app2/dist-server app/dist-server
+EXPOSE 8080
+CMD ["app/dist-server/main.mjs"]

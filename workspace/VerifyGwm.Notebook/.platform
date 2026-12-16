@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "VerifyGwm",
+    "description": "Read-only check that the current workspace's GwmData lakehouse holds the reviewed tables and knowledge documents."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0bac5758-5761-4372-ace0-194dac4cf3cf"
+  }
+}

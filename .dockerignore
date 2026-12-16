@@ -1,0 +1,21 @@
+# Only what the image build needs: the app, the lockfile and the case records the app bundles.
+*
+!Dockerfile
+!package.json
+!package-lock.json
+!index.html
+!app/
+!Dockerfile.app2
+!app2/
+!scenario/data/case-records/
+**/node_modules
+**/.env*
+**/*.log
+**/.DS_Store
+app/dist
+app/dist-server
+app/coverage
+app/tests
+app2/dist
+app2/dist-server
+app2/tests

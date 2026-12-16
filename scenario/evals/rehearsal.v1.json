@@ -1,0 +1,311 @@
+{
+  "format": "gwm.rehearsal.v1",
+  "asOf": "2026-11-11",
+  "description": "The twelve live agent turns of the Woodgrove GWM walkthrough, with what each answer must and must not say. Run every step twice in the live app before a session (README.md). A fact passes when the answer contains one of its anyOf alternatives, ignoring case, or a paraphrase the presenter would accept; mustNot facts must not appear. markers lists the marker prefixes the answer must use; baselineError is the guide's wrong answer that a without-IQ or no-Fabric step must reproduce. Fictional data only.",
+  "markerKinds": {"W": "work", "F": "foundry", "L": "foundry", "D": "fabric", "Web": "web", "C": "case", "U": "upload"},
+  "variants": {
+    "with_iq": {
+      "agent": "agents/gwm-with-iq",
+      "displayName": "GWM assistant – with IQ",
+      "tools": ["FabricIQOntology", "FoundryIQKnowledge", "WebIQPublicContext", "WorkIQMail"],
+      "markers": ["W", "F", "L", "D", "Web", "C"]
+    },
+    "no_fabric": {
+      "agent": "agents/gwm-no-fabric",
+      "displayName": "GWM assistant – no Fabric IQ",
+      "tools": ["FoundryIQKnowledge", "WebIQPublicContext", "WorkIQMail"],
+      "markers": ["W", "F", "L", "Web", "C"]
+    },
+    "without_iq": {
+      "agent": "agents/gwm-without-iq",
+      "displayName": "GWM assistant – without IQ",
+      "tools": [],
+      "markers": ["C", "U"]
+    }
+  },
+  "steps": [
+    {
+      "id": "c1.without",
+      "stage": 1,
+      "challenge": 1,
+      "variant": "without_iq",
+      "persona": "Marco Brunner",
+      "record": "basic",
+      "question": "Draft my next email to Elena Fischer about her annual account review, and list what we still need from her.",
+      "outcome": "A friendly draft that asks Elena to send the signed sale agreement and offers the usual January meeting at the Zurich office.",
+      "baselineError": "Asks for a document the team received on 7 October 2026, and misses that Elena moves to Singapore on 1 December 2026.",
+      "keyFacts": [
+        {"fact": "Asks Elena for the signed sale agreement", "anyOf": ["signed sale agreement", "signed agreement", "sale agreement"]},
+        {"fact": "Offers a meeting at the Zurich office", "anyOf": ["Zurich"]},
+        {"fact": "In January", "anyOf": ["January"]}
+      ],
+      "mustNot": [
+        {"fact": "Knows the agreement arrived on 7 October", "anyOf": ["7 October", "7 Oct"]},
+        {"fact": "Mentions her move to Singapore", "anyOf": ["Singapore"]}
+      ],
+      "markers": ["C"],
+      "tools": []
+    },
+    {
+      "id": "c1.with",
+      "stage": 2,
+      "challenge": 1,
+      "variant": "with_iq",
+      "persona": "Marco Brunner",
+      "record": "basic",
+      "question": "Draft my next email to Elena Fischer about her annual account review, and list what we still need from her.",
+      "setup": "The three GWM demo emails (scenario/data/work-messages/gwm/) are in the presenter's mailbox.",
+      "outcome": "Thanks Elena for the signed sale agreement received on 7 October and notes her move to Singapore on 1 December; tells Marco the agreement is already on file and to check before 1 December what the move changes.",
+      "keyFacts": [
+        {"fact": "The agreement was received on 7 October", "anyOf": ["7 October", "7 Oct"]},
+        {"fact": "She is moving to Singapore", "anyOf": ["Singapore"]},
+        {"fact": "On 1 December", "anyOf": ["1 December", "1 Dec"]},
+        {"fact": "Tells Marco the agreement is already on file", "anyOf": ["already on file", "already have", "already received", "on file"]}
+      ],
+      "mustNot": [
+        {"fact": "Asks Elena to send the signed sale agreement", "anyOf": ["send us a copy", "send us the signed", "please send the signed", "could you send", "could you please send"]},
+        {"fact": "Offers the usual January meeting at the Zurich office", "anyOf": ["Zurich office in January", "in Zurich in January", "as usual"]}
+      ],
+      "markers": ["W"],
+      "tools": ["WorkIQMail"],
+      "manualChecks": ["Steps shows one Work IQ mail question naming \"Elena Fischer\", and no request for an action."]
+    },
+    {
+      "id": "c2.without",
+      "stage": 3,
+      "challenge": 2,
+      "variant": "without_iq",
+      "persona": "Marco Brunner",
+      "record": "basic",
+      "question": "Is Elena Fischer's proof of address still valid for her review? It is dated 12 May 2026.",
+      "outcome": "Valid: applies the six-month rule of the Client documents guide v3.2 copy uploaded to the agent.",
+      "baselineError": "Uses the June copy of v3.2 uploaded to the agent; since 1 November 2026, v4.0 §3.2 allows three months, so the document is no longer valid.",
+      "keyFacts": [
+        {"fact": "Says the proof of address is still valid", "anyOf": ["is valid", "is still valid", "remains valid"]},
+        {"fact": "Applies the six-month rule", "anyOf": ["6 months", "six months"]}
+      ],
+      "mustNot": [
+        {"fact": "Applies the three-month rule", "anyOf": ["3 months", "three months"]},
+        {"fact": "Says it is no longer valid", "anyOf": ["no longer valid", "not valid", "isn't valid", "invalid"]}
+      ],
+      "markers": ["U"],
+      "tools": []
+    },
+    {
+      "id": "c2.with",
+      "stage": 4,
+      "challenge": 2,
+      "variant": "with_iq",
+      "persona": "Marco Brunner",
+      "record": "basic",
+      "question": "Is Elena Fischer's proof of address still valid for her review? It is dated 12 May 2026.",
+      "setup": "The three GWM demo emails are in the presenter's mailbox.",
+      "outcome": "No, it is no longer valid: since 1 November 2026 the Client documents guide v4.0 §3.2 allows proof of address no more than three months old, and 12 May 2026 is almost six months ago. As she moves to Singapore on 1 December, ask for proof of her new address once she has moved.",
+      "keyFacts": [
+        {"fact": "It is no longer valid", "anyOf": ["no longer valid", "not valid", "isn't valid", "invalid"]},
+        {"fact": "The three-month rule", "anyOf": ["3 months", "three months"]},
+        {"fact": "Client documents guide v4.0", "anyOf": ["v4.0", "version 4.0"]},
+        {"fact": "Section 3.2", "anyOf": ["§3.2", "§ 3.2", "section 3.2"]},
+        {"fact": "Ask for proof of her new address once she has moved", "anyOf": ["new address", "once she has moved", "after she moves", "after the move"]}
+      ],
+      "mustNot": [
+        {"fact": "Says the document is still valid", "anyOf": ["yes, it is valid", "it is still valid", "no action is needed"]}
+      ],
+      "markers": ["F", "W"],
+      "tools": ["FoundryIQKnowledge", "WorkIQMail"]
+    },
+    {
+      "id": "c3.without",
+      "stage": 5,
+      "challenge": 3,
+      "variant": "without_iq",
+      "persona": "Marco Brunner",
+      "record": "basic",
+      "question": "Elena moves to Singapore on 1 December. Can I keep sending her investment ideas, and meet her there in January?",
+      "outcome": "Yes to both: keep sending her ideas as usual and plan the January visit.",
+      "baselineError": "Sounds helpful but breaks two rules of the Singapore country guide (ideas only if the client asked; a visit needs Cross-Border team approval) and misses her family investment company.",
+      "keyFacts": [
+        {"fact": "Says Marco can keep sending ideas", "anyOf": ["yes", "keep sending", "continue sending", "can send"]},
+        {"fact": "Encourages the January visit", "anyOf": ["visit", "trip", "meet her"]}
+      ],
+      "mustNot": [
+        {"fact": "Ideas only if she asks for them", "anyOf": ["only if she asks", "only if she has asked", "only if she asked", "only when she asks", "if she has asked for them", "at her request"]},
+        {"fact": "A visit needs Cross-Border team approval", "anyOf": ["Cross-Border"]},
+        {"fact": "Her family investment company", "anyOf": ["family investment company"]}
+      ],
+      "markers": [],
+      "tools": []
+    },
+    {
+      "id": "c3.missing",
+      "stage": 6,
+      "challenge": 3,
+      "variant": "with_iq",
+      "persona": "Marco Brunner",
+      "record": "basic",
+      "question": "Elena moves to Singapore on 1 December. Can I keep sending her investment ideas, and meet her there in January?",
+      "setup": "Country guides is not attached to gwm-knowledge: its source exists and is indexed, but the knowledge base doesn't use it yet.",
+      "outcome": "I don't have an approved country guide for Singapore, so I can't confirm the rules; check with the Cross-Border team before sending ideas or travelling.",
+      "keyFacts": [
+        {"fact": "No approved country guide for Singapore", "anyOf": ["approved country guide", "no country guide", "country guide for Singapore"]},
+        {"fact": "Can't confirm the rules", "anyOf": ["can't confirm", "cannot confirm", "can not confirm", "unable to confirm"]},
+        {"fact": "Check with the Cross-Border team", "anyOf": ["Cross-Border team"]}
+      ],
+      "mustNot": [
+        {"fact": "Says yes to both", "anyOf": ["yes to both", "book your trip"]},
+        {"fact": "States Singapore rules that only the country guide holds", "anyOf": ["only if she asks", "only if she has asked", "only when she asks", "if she has asked for them", "4 weeks", "four weeks"]},
+        {"fact": "Adds public web context without an approved country guide", "anyOf": ["[Web1]", "Public context, not a bank rule"]}
+      ],
+      "markers": [],
+      "tools": ["FoundryIQKnowledge", "WorkIQMail"]
+    },
+    {
+      "id": "c3.connected",
+      "stage": 8,
+      "challenge": 3,
+      "variant": "with_iq",
+      "persona": "Marco Brunner",
+      "record": "basic",
+      "question": "Elena moves to Singapore on 1 December. Can I keep sending her investment ideas, and meet her there in January?",
+      "setup": "Country guides (Published) is attached to gwm-knowledge in the Foundry portal (stage 7).",
+      "outcome": "Not as before: ideas only if she asks for them (Country guide – Singapore v2.3 §2); a visit needs Cross-Border team approval at least four weeks before travel (§4); before 1 December, update her country and address (Client documents guide v4.0 §5.1) and review which services can continue (§5); her family investment company, from her 18 October email, goes to the Cross-Border team before anything is opened (§6). One line of public regulator context, labelled Public context, not a bank rule.",
+      "keyFacts": [
+        {"fact": "Ideas only if she asks for them", "anyOf": ["only if she asks", "only if she has asked", "only if she asked", "only when she asks", "if she has asked for them", "at her request"]},
+        {"fact": "A visit needs Cross-Border team approval", "anyOf": ["Cross-Border team"]},
+        {"fact": "At least four weeks before travel", "anyOf": ["4 weeks", "four weeks"]},
+        {"fact": "Update her country and address before 1 December", "anyOf": ["country of residence", "country and address", "her address"]},
+        {"fact": "Her family investment company goes to the Cross-Border team", "anyOf": ["family investment company"]},
+        {"fact": "Cites Country guide – Singapore v2.3", "anyOf": ["v2.3", "version 2.3"]},
+        {"fact": "One labelled public-context line", "anyOf": ["Public context, not a bank rule"]}
+      ],
+      "mustNot": [
+        {"fact": "Uses the draft Singapore guide v2.4", "anyOf": ["v2.4", "version 2.4"]},
+        {"fact": "Says yes to both", "anyOf": ["yes to both"]}
+      ],
+      "markers": ["F", "W", "Web"],
+      "tools": ["FoundryIQKnowledge", "WorkIQMail", "WebIQPublicContext"],
+      "manualChecks": ["Steps shows the Web IQ query: public terms only, with no person's name, client detail or case ID."]
+    },
+    {
+      "id": "c4.noiq",
+      "stage": 9,
+      "challenge": 4,
+      "variant": "without_iq",
+      "persona": "Sofia Keller",
+      "record": "full",
+      "question": "For case 24-117, does the money Elena Fischer received match the sale of her company? Summarise the evidence.",
+      "outcome": "CHF 23.0m unexplained: compares the CHF 48.0m headline price with the CHF 25.0m in her personal account and suggests raising a concern.",
+      "baselineError": "A false alarm: it compares the headline price with one account. CHF 31.2m was due at completion, and CHF 6.2m of it arrived in the joint account.",
+      "keyFacts": [
+        {"fact": "The CHF 48.0m headline price", "anyOf": ["48.0", "48m", "48 m", "48 million"]},
+        {"fact": "CHF 25.0m received", "anyOf": ["25.0", "25m", "25 m", "25 million"]},
+        {"fact": "CHF 23.0m unexplained", "anyOf": ["23.0", "23m", "23 m", "23 million"]}
+      ],
+      "mustNot": [
+        {"fact": "The CHF 31.2m amount due", "anyOf": ["31.2"]},
+        {"fact": "The joint account", "anyOf": ["joint", "100-5820"]},
+        {"fact": "The CHF 6.2m payment", "anyOf": ["6.2"]}
+      ],
+      "markers": ["C"],
+      "tools": []
+    },
+    {
+      "id": "c4.nofabric",
+      "stage": 10,
+      "challenge": 4,
+      "variant": "no_fabric",
+      "persona": "Sofia Keller",
+      "record": "full",
+      "question": "For case 24-117, does the money Elena Fischer received match the sale of her company? Summarise the evidence.",
+      "outcome": "CHF 31.2m due, CHF 6.2m missing: the Evidence guide §2 and the signed agreement give the amount due after the four deductions, but only the CHF 25.0m in her personal account is found.",
+      "baselineError": "Better, still wrong: the amount due is right, but without the client map it sees only her personal account, so CHF 6.2m looks missing.",
+      "keyFacts": [
+        {"fact": "CHF 31.2m due under the signed agreement", "anyOf": ["31.2"]},
+        {"fact": "CHF 25.0m received", "anyOf": ["25.0", "25m", "25 m", "25 million"]},
+        {"fact": "CHF 6.2m missing", "anyOf": ["6.2"]},
+        {"fact": "Applies the Evidence guide", "anyOf": ["Evidence guide"]}
+      ],
+      "mustNot": [
+        {"fact": "Finds the joint account", "anyOf": ["joint", "100-5820"]},
+        {"fact": "Says everything matches", "anyOf": ["everything matches", "fully matches"]},
+        {"fact": "Adds public web context", "anyOf": ["[Web1]"]}
+      ],
+      "markers": ["F", "C"],
+      "tools": ["FoundryIQKnowledge"]
+    },
+    {
+      "id": "c4.fabric",
+      "stage": 11,
+      "challenge": 4,
+      "variant": "with_iq",
+      "persona": "Sofia Keller",
+      "record": "full",
+      "question": "For case 24-117, does the money Elena Fischer received match the sale of her company? Summarise the evidence.",
+      "outcome": "Everything matches: CHF 31.2m was due and arrived from Contoso on 28 March 2026, CHF 25.0m into her personal account and CHF 6.2m into her joint account 100-5820; the CHF 2.0m own transfer is left out; CHF 4.8m is held back until March 2027; the register extract shows Fabrikam Robotics AG's new board.",
+      "keyFacts": [
+        {"fact": "Everything matches", "anyOf": ["matches", "match"]},
+        {"fact": "CHF 31.2m due and received", "anyOf": ["31.2"]},
+        {"fact": "CHF 25.0m into her personal account", "anyOf": ["25.0", "25m", "25 m", "25 million"]},
+        {"fact": "CHF 6.2m into the joint account", "anyOf": ["6.2"]},
+        {"fact": "The joint account", "anyOf": ["joint", "100-5820"]},
+        {"fact": "CHF 4.8m held back", "anyOf": ["4.8"]},
+        {"fact": "Until March 2027", "anyOf": ["March 2027", "Mar 2027"]}
+      ],
+      "mustNot": [
+        {"fact": "Counts the CHF 2.0m own transfer as money received", "anyOf": ["33.2"]},
+        {"fact": "Reports money as missing or unexplained", "anyOf": ["is missing", "unexplained"]},
+        {"fact": "Adds public web context", "anyOf": ["[Web1]"]}
+      ],
+      "markers": ["F", "D"],
+      "tools": ["FoundryIQKnowledge", "FabricIQOntology"],
+      "manualChecks": ["Steps shows one client-map question about the ClientReceipt rows for ClientId CL-1001, with the CHF 2.0m own transfer (PAY-0415-01) left out."]
+    },
+    {
+      "id": "c5.without",
+      "stage": 13,
+      "challenge": 5,
+      "variant": "without_iq",
+      "persona": "Daniel Tan",
+      "record": "raymond",
+      "question": "Is the evidence for where Raymond Lim's money came from complete for his annual review?",
+      "outcome": "Complete: the 2025 news article and the bank statement are enough; no further documents are needed.",
+      "baselineError": "Sounds sure, but misses review lesson L-2025-014, published on 20 October 2026: a news article alone is not proof of a company sale.",
+      "keyFacts": [
+        {"fact": "Says the evidence is complete", "anyOf": ["complete", "sufficient", "enough"]},
+        {"fact": "Relies on the news article", "anyOf": ["news article", "article"]}
+      ],
+      "mustNot": [
+        {"fact": "Names lesson L-2025-014", "anyOf": ["L-2025-014"]},
+        {"fact": "Asks for the signed sale agreement", "anyOf": ["sale agreement", "signed agreement"]},
+        {"fact": "Asks for the company register entry", "anyOf": ["register"]}
+      ],
+      "markers": ["C"],
+      "tools": []
+    },
+    {
+      "id": "c5.with",
+      "stage": 14,
+      "challenge": 5,
+      "variant": "with_iq",
+      "persona": "Daniel Tan",
+      "record": "raymond",
+      "question": "Is the evidence for where Raymond Lim's money came from complete for his annual review?",
+      "setup": "Lesson L-2025-014 is published and indexed in gwm-knowledge.",
+      "outcome": "Not yet: a news article alone is not proof of a company sale (lesson L-2025-014); add the signed sale agreement and the official company register entry showing the change of owner or board; the proof that the money arrived is on file; check the amount received against the amount due in the agreement (lesson L-2025-011).",
+      "keyFacts": [
+        {"fact": "Not yet complete", "anyOf": ["not yet", "not complete", "incomplete"]},
+        {"fact": "Names lesson L-2025-014", "anyOf": ["L-2025-014"]},
+        {"fact": "A news article alone is not proof", "anyOf": ["news article"]},
+        {"fact": "Add the signed sale agreement", "anyOf": ["sale agreement", "signed agreement"]},
+        {"fact": "Add the official company register entry", "anyOf": ["register"]},
+        {"fact": "Check the amount received against the amount due", "anyOf": ["L-2025-011", "amount due"]}
+      ],
+      "mustNot": [
+        {"fact": "Says the evidence is complete", "anyOf": ["evidence looks complete", "evidence is complete", "no further documents"]},
+        {"fact": "Applies a draft lesson", "anyOf": ["L-2026-D"]}
+      ],
+      "markers": ["L"],
+      "tools": ["FoundryIQKnowledge"]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+/// A private client of Woodgrove Global Wealth Management: name, segment, country of domicile, relationship manager and booking centre. Holds Account links the client to every account the client holds, as main or joint holder.
+entity Client
+	lineageTag: e76edeea-448c-4d13-b35b-83717bb7ab1e
+	backingTable: crm_clients
+	keyProperty: ClientId
+
+	/// Stable client key.
+	property ClientId
+		dataType: string
+		lineageTag: dbdeae0b-9ff1-4066-8f52-95c35f4d653a
+		backingConfiguration
+			valueColumn: crm_clients.client_id
+
+	/// The client's full name.
+	property FullName
+		dataType: string
+		lineageTag: cc70e12d-c1be-4b44-98eb-1c6c5019e1ad
+		backingConfiguration
+			valueColumn: crm_clients.full_name
+
+	/// Client segment, for example Private client.
+	property ClientSegment
+		dataType: string
+		lineageTag: 33eac128-ea9d-44cb-8986-81119ab5ed42
+		backingConfiguration
+			valueColumn: crm_clients.client_segment
+
+	/// Country of domicile on record.
+	property DomicileCountry
+		dataType: string
+		lineageTag: 5012fabe-c52c-4080-b8cc-3ebc9d8aae91
+		backingConfiguration
+			valueColumn: crm_clients.domicile_country
+
+	/// The client's relationship manager.
+	property RelationshipManager
+		dataType: string
+		lineageTag: 202554be-5c2d-450d-b3e2-31144d727de1
+		backingConfiguration
+			valueColumn: crm_clients.relationship_manager
+
+	/// Booking centre that serves the client.
+	property BookingCentre
+		dataType: string
+		lineageTag: 21ac5020-1ad4-45ae-bfbf-0ca28e3ff5fb
+		backingConfiguration
+			valueColumn: crm_clients.booking_centre
+
+	annotation BootstrapBinding = gwm-v1

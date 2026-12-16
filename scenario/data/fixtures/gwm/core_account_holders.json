@@ -1,0 +1,11 @@
+{
+  "contract": "coiq.gwm-tables.v1",
+  "table": "core_account_holders",
+  "as_of_date": "2026-11-11",
+  "marker": "SYNTHETIC DEMO DATA - fictional Woodgrove clients, cases, accounts, payments and organisations.",
+  "rows": [
+    {"account_id": "100-4471", "client_id": "CL-1001", "holder_role": "main"},
+    {"account_id": "100-5820", "client_id": "CL-1002", "holder_role": "main"},
+    {"account_id": "100-5820", "client_id": "CL-1001", "holder_role": "joint"}
+  ]
+}

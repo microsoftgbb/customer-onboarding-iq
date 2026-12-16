@@ -1,0 +1,26 @@
+table core_accounts
+	lineageTag: de116fc8-fbe1-49c7-92e7-02c1db1d810f
+
+	column account_id
+		dataType: string
+		sourceColumn: account_id
+
+	column account_type
+		dataType: string
+		sourceColumn: account_type
+
+	column currency
+		dataType: string
+		sourceColumn: currency
+
+	column main_holder_client_id
+		dataType: string
+		sourceColumn: main_holder_client_id
+
+	column booking_centre
+		dataType: string
+		sourceColumn: booking_centre
+
+	column opened_on
+		dataType: dateTime
+		sourceColumn: opened_on

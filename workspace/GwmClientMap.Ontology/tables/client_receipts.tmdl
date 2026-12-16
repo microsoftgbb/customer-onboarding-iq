@@ -1,0 +1,42 @@
+table client_receipts
+	lineageTag: 8481f4f7-88ed-4f7f-9624-d01d3748e2f0
+
+	column receipt_id
+		dataType: string
+		sourceColumn: receipt_id
+
+	column client_id
+		dataType: string
+		sourceColumn: client_id
+
+	column account_id
+		dataType: string
+		sourceColumn: account_id
+
+	column holder_role
+		dataType: string
+		sourceColumn: holder_role
+
+	column payment_id
+		dataType: string
+		sourceColumn: payment_id
+
+	column value_date
+		dataType: dateTime
+		sourceColumn: value_date
+
+	column amount_chf
+		dataType: double
+		sourceColumn: amount_chf
+
+	column sender_name
+		dataType: string
+		sourceColumn: sender_name
+
+	column counts_as_money_from_outside
+		dataType: boolean
+		sourceColumn: counts_as_money_from_outside
+
+	column reason
+		dataType: string
+		sourceColumn: reason

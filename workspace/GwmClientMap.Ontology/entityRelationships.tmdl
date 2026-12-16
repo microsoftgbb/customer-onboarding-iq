@@ -1,0 +1,66 @@
+/// The client holds the account as main or joint holder, one link per holder; the role is in core_account_holders.holder_role and in ClientReceipt.HolderRole.
+entityRelationship 'Holds Account'
+	lineageTag: 5dc6362f-79ca-4d83-9d59-92482f6a36f6
+	fromEntity: Client
+	toEntity: Account
+	backingConfiguration
+		type: table
+		table: core_account_holders
+		fromRelationship: core_account_holders_client_id
+		toRelationship: core_account_holders_account_id
+
+/// The client the case is about.
+entityRelationship 'Concerns Client'
+	lineageTag: 09b97de0-b756-4733-a23a-436bfbef3be6
+	fromEntity: Case
+	toEntity: Client
+	backingConfiguration
+		relationship: crm_cases_client_id
+
+/// The account the payment was credited to.
+entityRelationship 'Received Into Account'
+	lineageTag: 3d9a8e2a-15d2-428d-878f-b9d073dfbf4b
+	fromEntity: Payment
+	toEntity: Account
+	backingConfiguration
+		relationship: payments_incoming_account_id
+
+/// The organisation that sent the payment.
+entityRelationship 'Sent By Organisation'
+	lineageTag: 24b3fb24-886e-4845-9400-2e2f7772011d
+	fromEntity: Payment
+	toEntity: Organisation
+	backingConfiguration
+		relationship: payments_incoming_sender_organisation_id
+
+/// The account at the bank that an own transfer came from.
+entityRelationship 'Transferred From Account'
+	lineageTag: 76b43bed-715e-4a6f-8e44-1e8ca04d7b84
+	fromEntity: Payment
+	toEntity: Account
+	backingConfiguration
+		relationship: payments_incoming_sender_account_id
+
+/// The client who received the payment.
+entityRelationship 'Receipt For Client'
+	lineageTag: 0e5d4e79-1137-4dbe-a7ec-b7c1faf3066b
+	fromEntity: ClientReceipt
+	toEntity: Client
+	backingConfiguration
+		relationship: client_receipts_client_id
+
+/// The account, held by that client, that the payment was received into.
+entityRelationship 'Receipt For Account'
+	lineageTag: 980ae2c8-d116-45ea-b49b-983a5392fadd
+	fromEntity: ClientReceipt
+	toEntity: Account
+	backingConfiguration
+		relationship: client_receipts_account_id
+
+/// The incoming payment behind the receipt.
+entityRelationship 'Receipt For Payment'
+	lineageTag: dd133ca9-3ad1-4f6f-8a43-1bd085141717
+	fromEntity: ClientReceipt
+	toEntity: Payment
+	backingConfiguration
+		relationship: client_receipts_payment_id

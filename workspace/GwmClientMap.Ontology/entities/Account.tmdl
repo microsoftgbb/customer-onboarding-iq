@@ -1,0 +1,49 @@
+/// A bank account at a booking centre: its type, currency, main holder and opening date. Every holder, main or joint, is linked by Holds Account.
+entity Account
+	lineageTag: 138aa09e-8be6-4f43-ba97-d2a31f9cdfcb
+	backingTable: core_accounts
+	keyProperty: AccountId
+
+	/// Stable account key, the account number.
+	property AccountId
+		dataType: string
+		lineageTag: 178ed9b4-b00d-4337-8557-7934e30d6c57
+		backingConfiguration
+			valueColumn: core_accounts.account_id
+
+	/// Account type. Values: personal, joint.
+	property AccountType
+		dataType: string
+		lineageTag: b3236fbd-3c9f-4065-82d6-87ade3a529cc
+		backingConfiguration
+			valueColumn: core_accounts.account_type
+
+	/// Account currency, ISO 4217.
+	property Currency
+		dataType: string
+		lineageTag: 895da2ec-30b8-459d-9031-f0e8db728a5a
+		backingConfiguration
+			valueColumn: core_accounts.currency
+
+	/// The client who is the account's main holder; joint holders are linked only by Holds Account.
+	property MainHolderClientId
+		dataType: string
+		lineageTag: df867a56-3487-4167-acc6-78451b0a9055
+		backingConfiguration
+			valueColumn: core_accounts.main_holder_client_id
+
+	/// Booking centre where the account is held.
+	property BookingCentre
+		dataType: string
+		lineageTag: 3f0868a7-458d-4c85-97f8-6b1d961271bd
+		backingConfiguration
+			valueColumn: core_accounts.booking_centre
+
+	/// Date the account was opened.
+	property OpenedOn
+		dataType: dateTime
+		lineageTag: f0387d87-746c-44e5-902e-b68de17205d9
+		backingConfiguration
+			valueColumn: core_accounts.opened_on
+
+	annotation BootstrapBinding = gwm-v1

@@ -1,0 +1,22 @@
+model Model
+
+ref table crm_clients
+ref table crm_cases
+ref table core_accounts
+ref table core_account_holders
+ref table payments_incoming
+ref table ref_organisations
+ref table client_receipts
+
+ref entity Client
+ref entity Case
+ref entity Account
+ref entity Payment
+ref entity Organisation
+ref entity ClientReceipt
+
+ref namespace default
+
+ref rule ClientAccountsIncludeJointHolders
+ref rule MoneyFromOutsideExcludesOwnTransfers
+ref rule AmountsInChf

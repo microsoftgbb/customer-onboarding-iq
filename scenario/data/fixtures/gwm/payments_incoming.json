@@ -1,0 +1,11 @@
+{
+  "contract": "coiq.gwm-tables.v1",
+  "table": "payments_incoming",
+  "as_of_date": "2026-11-11",
+  "marker": "SYNTHETIC DEMO DATA - fictional Woodgrove clients, cases, accounts, payments and organisations.",
+  "rows": [
+    {"payment_id": "PAY-0328-01", "account_id": "100-4471", "value_date": "2026-03-28", "amount_chf": "25000000.00", "sender_type": "organisation", "sender_organisation_id": "ORG-CONTOSO", "sender_account_id": null, "payment_reference": "Fabrikam Robotics AG share sale – completion payment"},
+    {"payment_id": "PAY-0328-02", "account_id": "100-5820", "value_date": "2026-03-28", "amount_chf": "6200000.00", "sender_type": "organisation", "sender_organisation_id": "ORG-CONTOSO", "sender_account_id": null, "payment_reference": "Fabrikam Robotics AG share sale – completion payment"},
+    {"payment_id": "PAY-0415-01", "account_id": "100-5820", "value_date": "2026-04-15", "amount_chf": "2000000.00", "sender_type": "own_account", "sender_organisation_id": null, "sender_account_id": "100-4471", "payment_reference": "Transfer from own account 100-4471"}
+  ]
+}

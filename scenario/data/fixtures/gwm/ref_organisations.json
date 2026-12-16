@@ -1,0 +1,11 @@
+{
+  "contract": "coiq.gwm-tables.v1",
+  "table": "ref_organisations",
+  "as_of_date": "2026-11-11",
+  "marker": "SYNTHETIC DEMO DATA - fictional Woodgrove clients, cases, accounts, payments and organisations.",
+  "rows": [
+    {"organisation_id": "ORG-CONTOSO", "name": "Contoso Industrial Group", "country": "Switzerland", "relationship_note": "Buyer of Fabrikam Robotics AG, March 2026"},
+    {"organisation_id": "ORG-FABRIKAM", "name": "Fabrikam Robotics AG", "country": "Switzerland", "relationship_note": "Robotics company founded by Elena Fischer; sold to Contoso Industrial Group in March 2026"},
+    {"organisation_id": "ORG-NORTHWIND", "name": "Northwind Logistics", "country": "Singapore", "relationship_note": "Logistics company sold by Raymond Lim in 2025"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "mcp",
+  "server_label": "web_iq_public_context",
+  "server_description": "Search the public web through Web IQ for public regulatory context from official regulators, such as the Monetary Authority of Singapore (mas.gov.sg). Call it only after Foundry IQ knowledge returned an approved country guide for the client's country, once, with a query in public terms about that country's regulator, for example its rules for financial institutions that serve people living there. Never put a person's name, a client detail or a case ID in the query. Use at most one line from it, labelled \"Public context, not a bank rule\", and cite the page's own URL. Never use it for bank rules, documents, case evidence, accounts or payments; those come from Foundry IQ knowledge and the client map.",
+  "server_url": "{{public_context_mcp_endpoint}}",
+  "project_connection_id": "{{public_context_connection}}",
+  "allowed_tools": [
+    "knowledge_base_retrieve"
+  ],
+  "require_approval": "never"
+}

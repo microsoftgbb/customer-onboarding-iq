@@ -1,0 +1,114 @@
+{
+  "contract": "coiq.gwm-tables.v1",
+  "version": "1.0.0",
+  "description": "Logical Delta tables of the GwmData lakehouse for the fictional Woodgrove Global Wealth Management demo. This file is the source for Spark schemas, fixture validation and ontology table checks. Baseline tables come from the reviewed fixtures in scenario/data/fixtures/gwm; the derived client_receipts table is computed by the tested rules in scenario/workflows/gwm/receipts.py, which apply the three definitions: a client's accounts include joint holdings, money from outside excludes own transfers, and amounts are in CHF. Add columns or tables with a minor version; renames, removals and type changes need a new contract and new ontology identities.",
+  "lakehouse": "GwmData",
+  "schema": "dbo",
+  "types": ["string", "integer", "double", "decimal", "boolean", "date", "timestamp"],
+  "tables": [
+    {
+      "name": "crm_clients",
+      "kind": "baseline",
+      "grain": "One row per client of the bank.",
+      "key": "client_id",
+      "columns": [
+        {"name": "client_id", "type": "string", "pattern": "^CL-[0-9]{4}$", "description": "Stable client key."},
+        {"name": "full_name", "type": "string", "description": "The client's full name."},
+        {"name": "client_segment", "type": "string", "description": "Client segment, for display."},
+        {"name": "domicile_country", "type": "string", "description": "Country of residence recorded in the CRM."},
+        {"name": "relationship_manager", "type": "string", "description": "The client advisor responsible for the client."},
+        {"name": "booking_centre", "type": "string", "description": "Booking centre that serves the client."}
+      ]
+    },
+    {
+      "name": "crm_cases",
+      "kind": "baseline",
+      "grain": "One row per open case about a client.",
+      "key": "case_id",
+      "columns": [
+        {"name": "case_id", "type": "string", "pattern": "^[0-9]{2}-[0-9]{3}$", "description": "Stable case key."},
+        {"name": "client_id", "type": "string", "references": "crm_clients.client_id", "description": "The client the case concerns."},
+        {"name": "case_type", "type": "string", "enum": ["source_of_wealth", "annual_review"], "description": "Kind of case."},
+        {"name": "case_owner", "type": "string", "description": "The person accountable for the case."},
+        {"name": "status", "type": "string", "enum": ["in_preparation"], "description": "Case status, set by people; never changed by an agent."},
+        {"name": "opened_on", "type": "date", "description": "Date the case was opened."},
+        {"name": "summary", "type": "string", "description": "One-line summary of the case."}
+      ]
+    },
+    {
+      "name": "core_accounts",
+      "kind": "baseline",
+      "grain": "One row per account in the core banking system.",
+      "key": "account_id",
+      "columns": [
+        {"name": "account_id", "type": "string", "pattern": "^[0-9]{3}-[0-9]{4}$", "description": "Stable account key."},
+        {"name": "account_type", "type": "string", "enum": ["personal", "joint"], "description": "Personal or joint account."},
+        {"name": "currency", "type": "string", "pattern": "^[A-Z]{3}$", "description": "Account currency, ISO 4217."},
+        {"name": "main_holder_client_id", "type": "string", "references": "crm_clients.client_id", "description": "The account's main holder; joint holders are in core_account_holders."},
+        {"name": "booking_centre", "type": "string", "description": "Booking centre that keeps the account."},
+        {"name": "opened_on", "type": "date", "description": "Date the account was opened."}
+      ]
+    },
+    {
+      "name": "core_account_holders",
+      "kind": "baseline",
+      "grain": "One row per account and client that holds it, with the holder's role.",
+      "key": ["account_id", "client_id"],
+      "columns": [
+        {"name": "account_id", "type": "string", "references": "core_accounts.account_id", "description": "The held account."},
+        {"name": "client_id", "type": "string", "references": "crm_clients.client_id", "description": "The client who holds it."},
+        {"name": "holder_role", "type": "string", "enum": ["main", "joint"], "description": "Main or joint holder."}
+      ]
+    },
+    {
+      "name": "payments_incoming",
+      "kind": "baseline",
+      "grain": "One row per payment received into an account.",
+      "key": "payment_id",
+      "columns": [
+        {"name": "payment_id", "type": "string", "pattern": "^PAY-[0-9]{4}-[0-9]{2}$", "description": "Stable payment key."},
+        {"name": "account_id", "type": "string", "references": "core_accounts.account_id", "description": "The account that received the payment."},
+        {"name": "value_date", "type": "date", "description": "Date the money arrived."},
+        {"name": "amount_chf", "type": "decimal", "precision": 18, "scale": 2, "minimum": 0, "description": "Amount in CHF, at the rate on the value date."},
+        {"name": "sender_type", "type": "string", "enum": ["organisation", "own_account"], "description": "An outside organisation, or a transfer from an account at the bank."},
+        {"name": "sender_organisation_id", "type": "string", "nullable": true, "references": "ref_organisations.organisation_id", "description": "The sending organisation, for an organisation's payment."},
+        {"name": "sender_account_id", "type": "string", "nullable": true, "references": "core_accounts.account_id", "description": "The sending account, for a transfer from an account at the bank."},
+        {"name": "payment_reference", "type": "string", "description": "Payment reference as received."}
+      ],
+      "checks": [
+        {"kind": "present_iff", "column": "sender_organisation_id", "when": {"column": "sender_type", "equals": "organisation"}},
+        {"kind": "present_iff", "column": "sender_account_id", "when": {"column": "sender_type", "equals": "own_account"}}
+      ]
+    },
+    {
+      "name": "ref_organisations",
+      "kind": "baseline",
+      "grain": "One row per organisation the bank's data refers to.",
+      "key": "organisation_id",
+      "columns": [
+        {"name": "organisation_id", "type": "string", "pattern": "^ORG-[A-Z]+$", "description": "Stable organisation key."},
+        {"name": "name", "type": "string", "description": "Organisation name."},
+        {"name": "country", "type": "string", "description": "Country of the organisation."},
+        {"name": "relationship_note", "type": "string", "description": "How the organisation relates to the bank's clients."}
+      ]
+    },
+    {
+      "name": "client_receipts",
+      "kind": "derived",
+      "grain": "One row per client and payment into an account the client holds as main or joint holder.",
+      "key": "receipt_id",
+      "columns": [
+        {"name": "receipt_id", "type": "string", "pattern": "^CL-[0-9]{4}:PAY-[0-9]{4}-[0-9]{2}$", "description": "<client_id>:<payment_id>."},
+        {"name": "client_id", "type": "string", "references": "crm_clients.client_id", "description": "The client who holds the receiving account."},
+        {"name": "account_id", "type": "string", "references": "core_accounts.account_id", "description": "The receiving account."},
+        {"name": "holder_role", "type": "string", "enum": ["main", "joint"], "description": "The client's role on the receiving account."},
+        {"name": "payment_id", "type": "string", "references": "payments_incoming.payment_id", "description": "The received payment."},
+        {"name": "value_date", "type": "date", "description": "Date the money arrived."},
+        {"name": "amount_chf", "type": "decimal", "precision": 18, "scale": 2, "minimum": 0, "description": "Amount in CHF, at the rate on the value date."},
+        {"name": "sender_name", "type": "string", "description": "The sending organisation, or the sending account's holder and number for a transfer from an account at the bank."},
+        {"name": "counts_as_money_from_outside", "type": "boolean", "description": "False only for an own transfer from another account the same client holds."},
+        {"name": "reason", "type": "string", "description": "Why the payment counts as money from outside, or why it doesn't."}
+      ]
+    }
+  ]
+}

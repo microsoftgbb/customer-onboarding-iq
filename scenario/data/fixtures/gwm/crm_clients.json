@@ -1,0 +1,11 @@
+{
+  "contract": "coiq.gwm-tables.v1",
+  "table": "crm_clients",
+  "as_of_date": "2026-11-11",
+  "marker": "SYNTHETIC DEMO DATA - fictional Woodgrove clients, cases, accounts, payments and organisations.",
+  "rows": [
+    {"client_id": "CL-1001", "full_name": "Elena Fischer", "client_segment": "Private client", "domicile_country": "Switzerland", "relationship_manager": "Marco Brunner", "booking_centre": "Zurich"},
+    {"client_id": "CL-1002", "full_name": "Thomas Fischer", "client_segment": "Private client", "domicile_country": "Switzerland", "relationship_manager": "Marco Brunner", "booking_centre": "Zurich"},
+    {"client_id": "CL-2001", "full_name": "Raymond Lim", "client_segment": "Private client", "domicile_country": "Singapore", "relationship_manager": "Daniel Tan", "booking_centre": "Singapore"}
+  ]
+}

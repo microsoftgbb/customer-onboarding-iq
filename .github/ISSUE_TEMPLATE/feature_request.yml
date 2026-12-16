@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest an improvement to the Woodgrove GWM demo.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The Woodgrove GWM demo keeps one runtime route and repository layout; see docs/development.md#change-the-scenario and docs/decisions.md.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or impossible today, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The change you suggest, including any new inputs, permissions, costs or preview features it needs.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

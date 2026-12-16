@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "SeedGwm",
+    "description": "Insert-only synthetic GWM tables and knowledge documents in the current workspace's GwmData lakehouse, then a read-back check."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c348d177-d370-41af-af8f-33d1eaa6752c"
+  }
+}

@@ -1,0 +1,14 @@
+table core_account_holders
+	lineageTag: d734a84f-57b8-4244-94f4-eaeae5cadda5
+
+	column account_id
+		dataType: string
+		sourceColumn: account_id
+
+	column client_id
+		dataType: string
+		sourceColumn: client_id
+
+	column holder_role
+		dataType: string
+		sourceColumn: holder_role

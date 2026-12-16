@@ -1,0 +1,18 @@
+rule AmountsInChf
+	statement: Every amount is in Swiss francs (CHF) with two decimals; AmountChf on Payment and ClientReceipt is the amount credited in CHF, and totals add and compare only these CHF amounts.
+	lineageTag: d318d6d9-314f-4845-b66f-c0a33e42b758
+
+	ruleReferencedEntity Payment
+		propertyScope: specific
+
+		ruleReferencedProperty AmountChf
+
+	ruleReferencedEntity ClientReceipt
+		propertyScope: specific
+
+		ruleReferencedProperty AmountChf
+
+	ruleReferencedEntity Account
+		propertyScope: specific
+
+		ruleReferencedProperty Currency

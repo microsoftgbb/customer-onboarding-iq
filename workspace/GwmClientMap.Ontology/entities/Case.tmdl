@@ -1,0 +1,56 @@
+/// A case the bank's people work on for one client, such as a source-of-wealth review or an annual review, with its owner, status and opening date.
+entity Case
+	lineageTag: 2a8ff62a-eb09-4c64-815c-c788d0952c4f
+	backingTable: crm_cases
+	keyProperty: CaseId
+
+	/// Stable case key.
+	property CaseId
+		dataType: string
+		lineageTag: bda6046b-3643-42a4-a68f-7ff87e8e29df
+		backingConfiguration
+			valueColumn: crm_cases.case_id
+
+	/// The client the case concerns.
+	property ClientId
+		dataType: string
+		lineageTag: 8e2bfcdb-17a2-4e47-b185-34728ecb5f31
+		backingConfiguration
+			valueColumn: crm_cases.client_id
+
+	/// Case type. Values: source_of_wealth, annual_review.
+	property CaseType
+		dataType: string
+		lineageTag: bb66c95c-02ff-4f56-88f8-1a515de1478d
+		backingConfiguration
+			valueColumn: crm_cases.case_type
+
+	/// Accountable case owner.
+	property CaseOwner
+		dataType: string
+		lineageTag: 9420fe7a-67fe-48ed-9531-0739109b5f0d
+		backingConfiguration
+			valueColumn: crm_cases.case_owner
+
+	/// Case status, set by people; never changed by an agent. Values: in_preparation.
+	property Status
+		dataType: string
+		lineageTag: d6f829c1-85d1-4f8a-ac59-716ab144513e
+		backingConfiguration
+			valueColumn: crm_cases.status
+
+	/// Date the case was opened.
+	property OpenedOn
+		dataType: dateTime
+		lineageTag: cba39beb-c102-4804-8f7a-a373ffaabb0c
+		backingConfiguration
+			valueColumn: crm_cases.opened_on
+
+	/// What the case covers.
+	property Summary
+		dataType: string
+		lineageTag: a4f134e6-a700-403a-99e6-ea023f3b9f06
+		backingConfiguration
+			valueColumn: crm_cases.summary
+
+	annotation BootstrapBinding = gwm-v1

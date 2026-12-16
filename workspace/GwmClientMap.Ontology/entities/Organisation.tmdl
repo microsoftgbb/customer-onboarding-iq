@@ -1,0 +1,35 @@
+/// A company or other organisation that the bank's clients deal with, such as the buyer that paid a client for a company.
+entity Organisation
+	lineageTag: beb6f69d-46d9-4f62-8a7c-d20c6ce1068e
+	backingTable: ref_organisations
+	keyProperty: OrganisationId
+
+	/// Stable organisation key.
+	property OrganisationId
+		dataType: string
+		lineageTag: da0cb434-f42e-42ae-8f56-7488b97513a9
+		backingConfiguration
+			valueColumn: ref_organisations.organisation_id
+
+	/// Registered name of the organisation.
+	property Name
+		dataType: string
+		lineageTag: fd3ec91e-472c-4a62-86d4-7a37178c74b5
+		backingConfiguration
+			valueColumn: ref_organisations.name
+
+	/// Country of registration.
+	property Country
+		dataType: string
+		lineageTag: 83d09bd9-ee80-4823-86d4-8be429c5bcd0
+		backingConfiguration
+			valueColumn: ref_organisations.country
+
+	/// How the organisation relates to the bank's clients.
+	property RelationshipNote
+		dataType: string
+		lineageTag: 46fb60b2-16bf-4e67-921c-31e43867627f
+		backingConfiguration
+			valueColumn: ref_organisations.relationship_note
+
+	annotation BootstrapBinding = gwm-v1
