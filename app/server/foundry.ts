@@ -3,7 +3,7 @@
 // starts and finishes. Foundry runs the agent's tools; the server only relays what the run reports. The request
 // carries the active span's W3C trace context, which Foundry's server-side trace of the run continues.
 import { context, propagation } from '@opentelemetry/api'
-import { ARGUMENTS_LIMIT, type ToolCall, type TurnOutcome } from '../src/live/protocol.ts'
+import { ARGUMENTS_LIMIT, type ToolCall, type TurnOutcome, type Usage } from '../src/live/protocol.ts'
 import { readSse } from './sse.ts'
 
 export interface AgentRun {
@@ -47,6 +47,23 @@ function errorText(value: unknown): string | undefined {
   if (typeof value === 'string') return value
   if (record(value)) return [value.code, value.message].filter((part) => typeof part === 'string' && part).join(': ') || undefined
   return undefined
+}
+
+function tokens(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 ? value : undefined
+}
+
+function usageOf(value: unknown): Usage | undefined {
+  if (!record(value)) return undefined
+  const input = tokens(value.input_tokens)
+  const output = tokens(value.output_tokens)
+  if (input === undefined || output === undefined) return undefined
+  const reasoning = record(value.output_tokens_details) ? tokens(value.output_tokens_details.reasoning_tokens) : undefined
+  const cached = record(value.input_tokens_details) ? tokens(value.input_tokens_details.cached_tokens) : undefined
+  return {
+    input, output, total: tokens(value.total_tokens) ?? input + output,
+    ...(reasoning === undefined ? {} : { reasoning }), ...(cached === undefined ? {} : { cached }),
+  }
 }
 
 function failed(message: string, toolCalls: ToolCall[] = [], extra: { code?: string; responseId?: string } = {}): TurnOutcome {
@@ -202,7 +219,8 @@ class Run {
     }
     const text = answerText(final) || this.deltas.join('')
     if (!text.trim()) return failed('The agent finished without an answer. Ask again.', toolCalls, extra)
-    return { status: 'answered', text, ...extra, toolCalls }
+    const usage = usageOf(final.usage)
+    return { status: 'answered', text, ...extra, toolCalls, ...(usage ? { usage } : {}) }
   }
 
   // Servers whose tool list came back empty: the agent's allowed tools don't match what the server offers.

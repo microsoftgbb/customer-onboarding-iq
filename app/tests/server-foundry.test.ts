@@ -72,6 +72,25 @@ test('the agent runs by name on the project Responses endpoint as the user, stre
   assert.deepEqual(outcome, { status: 'answered', text: '**Yes.** Thank her for the agreement [W1].', responseId: 'resp_1', toolCalls: [done] })
 })
 
+test('the final Responses usage is preserved when valid and omitted when malformed', async () => {
+  const response = completed('An answer [W1].').response
+  const usage = {
+    input_tokens: 120, output_tokens: 32, total_tokens: 152,
+    input_tokens_details: { cached_tokens: 45 }, output_tokens_details: { reasoning_tokens: 9 },
+  }
+  const withUsage = await askAgent(run(fetcher(sse({ type: 'response.completed', response: { ...response, usage } }))))
+  assert.equal(withUsage.status, 'answered')
+  assert.deepEqual(withUsage.status === 'answered' ? withUsage.usage : undefined, {
+    input: 120, output: 32, total: 152, reasoning: 9, cached: 45,
+  })
+
+  const malformed = await askAgent(run(fetcher(sse({
+    type: 'response.completed', response: { ...response, usage: { input_tokens: -1, output_tokens: 3 } },
+  }))))
+  assert.equal(malformed.status, 'answered')
+  assert.equal(malformed.status === 'answered' && malformed.usage, undefined)
+})
+
 test('a consent request becomes needs-consent with its link, even when the model answered anyway', async () => {
   const consent = { type: 'oauth_consent_request', id: 'oauthreq_1', server_label: 'fabric_iq_client_map', consent_link: 'https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=x' }
   const outcome = await askAgent(run(fetcher(sse({ type: 'response.output_item.done', item: consent }, completed('Partial answer.')))))

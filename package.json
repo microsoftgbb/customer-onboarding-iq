@@ -2,22 +2,15 @@
   "name": "iq-template",
   "version": "0.1.0",
   "private": true,
-  "workspaces": [
-    "app",
-    "app2"
-  ],
+  "workspaces": ["app"],
   "engines": {
     "node": ">=24.11.0"
   },
   "scripts": {
     "dev": "npm --workspace app run dev",
     "dev:mock": "npm --workspace app run dev:mock",
-    "dev:app2": "npm --workspace app2 run dev",
-    "dev:app2:mock": "npm --workspace app2 run dev:mock",
     "build": "npm --workspace app run build",
-    "build:app2": "npm --workspace app2 run build",
     "start": "npm --workspace app run start",
-    "start:app2": "npm --workspace app2 run start",
     "rehearse": "npm --workspace app run rehearse --",
     "lint": "npm --workspaces run lint",
     "test": "npm --workspaces run test"

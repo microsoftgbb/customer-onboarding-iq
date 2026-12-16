@@ -45,6 +45,7 @@ function fromOutcome(outcome: TurnOutcome, elapsedMs: number): TurnResult {
       return {
         status: 'answered', reply: parseReply(raw), raw, elapsedMs,
         ...(outcome.responseId ? { responseId: outcome.responseId } : {}),
+        ...(outcome.usage ? { usage: outcome.usage } : {}),
         toolCalls: outcome.toolCalls,
       }
     }

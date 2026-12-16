@@ -98,8 +98,10 @@
 .agent-response .answer-actions { padding: 8px 20px 20px; margin-top: 0; }
 .agent-response .empty-answer { padding: 32px 24px; }
 .agent-response .turn-alert { margin: 20px; }
-.agent-response .compare-grid { padding: 18px; }
-.agent-response .compare-grid .answer { border: 1px solid var(--cp-border); border-radius: 10px; }
+.agent-response .comparison-grid { padding: 18px; }
+.agent-response .comparison-lane { border-color: var(--cp-border); background: var(--cp-bg-elevated); }
+.agent-response .comparison-lane-head { border-color: var(--cp-border); }
+.agent-response .comparison-lane-open { border-color: var(--cp-border); color: var(--cp-quiet); }
 .app-title { font-size: 12px; }
 .avatar, .avatar.teal, .avatar.purple { background: var(--cp-accent-soft); color: var(--cp-accent); }
 .agent-heading { margin-bottom: 18px; }

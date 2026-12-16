@@ -4,7 +4,7 @@ import test from 'node:test'
 import { AGENT_STEPS, AGENT_STEP_IDS } from '../src/live/steps.ts'
 import {
   AGENT_NAMES, CHAPTERS, KNOWLEDGE_STAGE, MAP_STAGE, PERSONAS, STAGES, STAGE_COUNT, agentStageIndex, chapterAt, chapterPersona,
-  comparisonIndex, initialsOf, isAgentStage,
+  comparisonStages, initialsOf, isAgentStage,
 } from '../src/walkthrough/stages.ts'
 
 test('the walkthrough has the sixteen stages of the contract, in order', () => {
@@ -84,10 +84,16 @@ test('the chapter badges follow the lean design: Web IQ in Challenge 3, not in C
   assert.equal(STAGES[10].label, '2. + Foundry IQ')
 })
 
-test('compare answers pairs a stage with the earlier agent stage of its chapter', () => {
-  assert.deepEqual(STAGES.map((_stage, index) => comparisonIndex(index)), [
-    null, null, 1, null, 3, null, 5, null, 6, null, 9, 10, null, null, 13, null,
-  ])
+test('comparison includes every agent version from the active chapter only', () => {
+  assert.deepEqual(comparisonStages(1).map(({ index }) => index), [1, 2])
+  assert.deepEqual(comparisonStages(8).map(({ index }) => index), [5, 6, 8])
+  assert.deepEqual(comparisonStages(11).map(({ index }) => index), [9, 10, 11])
+  assert.deepEqual(comparisonStages(7), [])
+  assert.deepEqual(comparisonStages(15), [])
+  for (const first of [1, 3, 5, 9, 13]) {
+    const questions = new Set(comparisonStages(first).map(({ stage }) => AGENT_STEPS[stage.step].question))
+    assert.equal(questions.size, 1, `chapter ${STAGES[first].chapter}`)
+  }
 })
 
 test('the agents carry their contract display names', () => {

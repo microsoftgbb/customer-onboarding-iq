@@ -39,6 +39,18 @@ test('stream events are checked before the browser trusts them', () => {
   ]) assert.throws(() => parseTurnEvent(bad), /unreadable|unrecognized/, bad)
 })
 
+test('Foundry token usage is validated before it reaches the browser', () => {
+  const usage = { input: 100, output: 20, total: 120, reasoning: 8, cached: 30 }
+  const outcome = { status: 'answered', text: 'Yes.', toolCalls: [], usage }
+  assert.deepEqual(parseTurnEvent(JSON.stringify({ type: 'result', outcome })), { type: 'result', outcome })
+  for (const invalid of [
+    { ...usage, input: -1 }, { ...usage, output: 1.5 }, { ...usage, total: '120' },
+    { ...usage, reasoning: -2 }, { ...usage, cached: 2.5 },
+  ]) {
+    assert.throws(() => parseTurnEvent(JSON.stringify({ type: 'result', outcome: { ...outcome, usage: invalid } })), /unrecognized/)
+  }
+})
+
 test('the public sign-in settings are GUIDs and scopes only', () => {
   const config = { tenantId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', clientId: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', scopes: ['https://ai.azure.com/user_impersonation'] }
   assert.equal(isPublicConfig(config), true)

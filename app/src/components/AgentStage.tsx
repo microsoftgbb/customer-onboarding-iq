@@ -1,10 +1,10 @@
 import { SERVER_IQ } from '../live/protocol.ts'
 import { AGENT_STEPS } from '../live/steps.ts'
 import type { StepId } from '../live/types.ts'
-import { IQ_NAMES } from '../walkthrough/connections.ts'
+import { connectedIqs, IQ_NAMES } from '../walkthrough/connections.ts'
 import { shownAnswer, type Shown } from '../walkthrough/display.ts'
 import {
-  AGENT_NAMES, CHAPTERS, MAP_STAGE, PERSONAS, STAGES, comparisonIndex, isAgentStage, type AgentStage as Stage,
+  AGENT_NAMES, CHAPTERS, MAP_STAGE, PERSONAS, VARIANT_LABELS, comparisonStages, type AgentStage as Stage,
 } from '../walkthrough/stages.ts'
 import { formatElapsed, type StepTurn, type Turns } from '../walkthrough/turns.ts'
 import { safeUrl, type Session } from '../walkthrough/ui.ts'
@@ -117,6 +117,38 @@ function TurnView({ stage, turn, now, mock, handlers }: TurnViewProps) {
   )
 }
 
+interface AnswerActionsProps {
+  stage: Stage
+  turn: StepTurn | undefined
+  shown: Shown
+  now: number
+  handlers: AgentHandlers
+}
+
+function AnswerActions({ stage, turn, shown, now, handlers }: AnswerActionsProps) {
+  const live = turn?.live
+  return (
+    <div className="answer-actions">
+      <button type="button" className="btn" onClick={() => handlers.onTrace(stage.step)}><Icon name="trace" />View trace</button>
+      {stage.step === 'c4.fabric' && (
+        <button type="button" className="btn" onClick={() => handlers.onGo(MAP_STAGE)}><Icon name="graph" />Explore account map</button>
+      )}
+      <button type="button" className="btn quiet" onClick={() => handlers.onAsk(stage.step)}>
+        <Icon name="replay" />{live ? 'Replay' : 'Ask agent live'}
+      </button>
+      {shown.fallback
+        ? live && (
+          <button type="button" className="btn quiet" onClick={() => handlers.onFallback(stage.step, false)}>
+            {live.status === 'running' ? `Live answer running · ${formatElapsed(now - live.startedAt)}` : 'Show live answer'}
+          </button>
+        )
+        : !shown.scripted && (
+          <button type="button" className="btn quiet" onClick={() => handlers.onFallback(stage.step, true)}>Show scripted answer</button>
+        )}
+    </div>
+  )
+}
+
 export default function AgentStage(props: Props) {
   const { index, stage, turns, now, session, mock, compare, countryAdded, ...handlers } = props
   const step = AGENT_STEPS[stage.step]
@@ -124,11 +156,9 @@ export default function AgentStage(props: Props) {
   const chapter = CHAPTERS[stage.chapter]
   const turn = turns[stage.step]
   const shown = shownAnswer(stage.step, turn)
-  const previous = comparisonIndex(index)
-  const candidate = previous === null ? undefined : STAGES[previous]
-  const previousStage = isAgentStage(candidate) ? candidate : undefined
-  const live = turn?.live
-  const showCompare = Boolean(shown && compare && previousStage)
+  const variants = comparisonStages(index)
+  const canCompare = variants.length > 1
+  const showCompare = canCompare && compare
 
   return (
     <>
@@ -143,41 +173,44 @@ export default function AgentStage(props: Props) {
                 <span className="question-mode">{mock ? 'Offline mode' : 'Microsoft Foundry'}</span>
               </div>
               <p>{step.question}</p>
+              {canCompare && (
+                <div className="comparison-toggle">
+                  <button type="button" className={`btn ${showCompare ? 'on' : ''}`} aria-pressed={showCompare} onClick={handlers.onCompare}>
+                    <Icon name="compare" />{showCompare ? 'Show this version' : 'Compare all versions'}
+                  </button>
+                  {showCompare && <span>Ask each version individually.</span>}
+                </div>
+              )}
             </div>
             <div className="app-body agent-response">
               <div id="response-area">
-                {showCompare && previousStage ? (
-                  <div className="compare-grid">
-                    <TurnView stage={previousStage} turn={turns[previousStage.step]} now={now} mock={mock} handlers={handlers} />
-                    <TurnView stage={stage} turn={turn} now={now} mock={mock} handlers={handlers} />
+                {showCompare ? (
+                  <div className="comparison-grid">
+                    {variants.map(({ index: variantIndex, stage: variantStage }) => {
+                      const variantTurn = turns[variantStage.step]
+                      const variantShown = shownAnswer(variantStage.step, variantTurn)
+                      const variant = AGENT_STEPS[variantStage.step].variant
+                      const available = connectedIqs(variant).map((iq) => IQ_NAMES[iq]).join(' · ') || 'No IQ connections'
+                      return (
+                        <section className={`comparison-lane tone-${variantStage.tone}`} key={variantStage.step} aria-label={`${VARIANT_LABELS[variant]} answer`}>
+                          <header className="comparison-lane-head">
+                            <h2>{variantStage.label}</h2>
+                            <p>{VARIANT_LABELS[variant]} · {available}</p>
+                          </header>
+                          <TurnView stage={variantStage} turn={variantTurn} now={now} mock={mock} handlers={handlers} />
+                          {variantShown && (
+                            <AnswerActions stage={variantStage} turn={variantTurn} shown={variantShown} now={now} handlers={handlers} />
+                          )}
+                          <button type="button" className="comparison-lane-open" onClick={() => handlers.onGo(variantIndex)}>Open this stage</button>
+                        </section>
+                      )
+                    })}
                   </div>
                 ) : (
-                  <TurnView stage={stage} turn={turn} now={now} mock={mock} handlers={handlers} />
-                )}
-                {shown && (
-                  <div className="answer-actions">
-                    <button type="button" className="btn" onClick={() => handlers.onTrace(stage.step)}><Icon name="trace" />View trace</button>
-                    {previousStage && (
-                      <button type="button" className={`btn ${compare ? 'on' : ''}`} aria-pressed={compare} onClick={handlers.onCompare}>
-                        <Icon name="compare" />{compare ? 'Single answer' : 'Compare answers'}
-                      </button>
-                    )}
-                    {stage.step === 'c4.fabric' && (
-                      <button type="button" className="btn" onClick={() => handlers.onGo(MAP_STAGE)}><Icon name="graph" />Explore account map</button>
-                    )}
-                    <button type="button" className="btn quiet" onClick={() => handlers.onAsk(stage.step)}>
-                      <Icon name="replay" />{live ? 'Replay' : 'Ask agent live'}
-                    </button>
-                    {shown.fallback
-                      ? live && (
-                        <button type="button" className="btn quiet" onClick={() => handlers.onFallback(stage.step, false)}>
-                          {live.status === 'running' ? `Live answer running · ${formatElapsed(now - live.startedAt)}` : 'Show live answer'}
-                        </button>
-                      )
-                      : !shown.scripted && (
-                        <button type="button" className="btn quiet" onClick={() => handlers.onFallback(stage.step, true)}>Show scripted answer</button>
-                      )}
-                  </div>
+                  <>
+                    <TurnView stage={stage} turn={turn} now={now} mock={mock} handlers={handlers} />
+                    {shown && <AnswerActions stage={stage} turn={turn} shown={shown} now={now} handlers={handlers} />}
+                  </>
                 )}
               </div>
             </div>

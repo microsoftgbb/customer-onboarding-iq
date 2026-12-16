@@ -1,8 +1,8 @@
 // The interface between the walkthrough UI (app/src/walkthrough) and the live agent layer (app/src/live).
 // Both sides compile against it.
-import type { ToolCall } from './protocol.ts'
+import type { ToolCall, Usage } from './protocol.ts'
 
-export type { ToolCall } from './protocol.ts'
+export type { ToolCall, Usage } from './protocol.ts'
 
 export type Variant = 'with_iq' | 'no_fabric' | 'without_iq'
 export type RecordKey = 'basic' | 'full' | 'raymond'
@@ -66,7 +66,7 @@ export interface Identity {
 // responseId is Foundry's ID for the agent run, which its traces show; toolCalls are the MCP calls Foundry
 // reported while it answered. needs-connection carries the consent link a tool's server asked the user to open.
 export type TurnResult =
-  | { status: 'answered'; reply: ParsedReply; raw: string; elapsedMs: number; responseId?: string; toolCalls?: ToolCall[]; scripted?: boolean }
+  | { status: 'answered'; reply: ParsedReply; raw: string; elapsedMs: number; responseId?: string; toolCalls?: ToolCall[]; scripted?: boolean; usage?: Usage }
   | { status: 'needs-connection'; connectionUrl: string; elapsedMs: number; server?: string }
   | { status: 'failed'; message: string; detail?: string; elapsedMs: number }
 

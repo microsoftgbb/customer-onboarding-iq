@@ -92,6 +92,15 @@ test('offline-mode answers are labelled as scripted', () => {
   assert.equal(shownAnswer('c5.with', turns['c5.with'])?.scripted, true)
 })
 
+test('live token usage stays attached to the answer shown in the walkthrough', () => {
+  const usage = { input: 120, output: 32, total: 152, reasoning: 9, cached: 45 }
+  let turns = turnsReducer({}, { type: 'start', step: 'c1.with', token: 8, at: 0 })
+  turns = turnsReducer(turns, { type: 'finish', step: 'c1.with', token: 8, result: { ...answered('Live'), usage } })
+  assert.deepEqual(shownAnswer('c1.with', turns['c1.with'])?.usage, usage)
+  turns = turnsReducer(turns, { type: 'fallback', step: 'c1.with', show: true })
+  assert.equal(shownAnswer('c1.with', turns['c1.with'])?.usage, undefined)
+})
+
 test('restart forgets every step, so earlier results are stale', () => {
   const started = turnsReducer({}, { type: 'start', step: 'c1.without', token: 7, at: 0 })
   const reset = turnsReducer(started, { type: 'reset' })

@@ -23,6 +23,12 @@ const TONE_BADGES = {
 export default function AnswerCard({ stage, shown, onMarker }: Props) {
   const { reply, scripted } = shown
   const tone = TONE_BADGES[stage.tone]
+  const usage = shown.usage
+  const usageDetails = usage && [
+    `${usage.total.toLocaleString()} total tokens`,
+    ...(usage.reasoning === undefined ? [] : [`${usage.reasoning.toLocaleString()} reasoning tokens`]),
+    ...(usage.cached === undefined ? [] : [`${usage.cached.toLocaleString()} cached input tokens`]),
+  ].join('; ')
   // The live layer's renderer escapes everything and emits only an allow-listed subset (contract §12).
   const html = renderMarkdown(reply.answer)
 
@@ -42,6 +48,15 @@ export default function AnswerCard({ stage, shown, onMarker }: Props) {
           {scripted
             ? <Badge kind="warn">Scripted answer from the demo guide</Badge>
             : <span className="small muted">Live{shown.elapsedMs !== undefined ? ` · ${formatElapsed(shown.elapsedMs, true)}` : ''}</span>}
+          {usage && (
+            <span
+              className="badge neutral"
+              title={`Foundry-reported usage, not billing. ${usageDetails}`}
+              aria-label={`Foundry reports ${usage.input.toLocaleString()} input and ${usage.output.toLocaleString()} output tokens. ${usageDetails}`}
+            >
+              {usage.input.toLocaleString()} in · {usage.output.toLocaleString()} out
+            </span>
+          )}
           <Badge kind={tone.kind}>{tone.label}</Badge>
         </span>
       </div>

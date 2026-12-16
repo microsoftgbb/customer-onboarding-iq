@@ -140,11 +140,10 @@ From the repository root:
 | `npm run rehearse` | Every agent step, asked headlessly as your Azure CLI user and scored against the rehearsal file ([rehearse](../scenario/evals/README.md#rehearse)) |
 | `npm run lint`, `npm run build`, `npm test` | ESLint; the type check and production build into `app/dist` and `app/dist-server`; the unit tests |
 
-`app2/` is an independent copy for UI iteration, with its own source, server, tests and HTML entry.
-Run `npm run dev:app2` or `npm run dev:app2:mock` instead of the original app on port 3000.
-`npm run build:app2` builds into `app2/dist` and `app2/dist-server`; `npm run start:app2`
-starts that build. Root lint and test commands cover both apps. The default build and Container
-Apps deployment still use `app/`.
+There is one application in `app/`: its guided presenter flow includes side-by-side, individually
+asked agent comparisons and displays Foundry-reported token usage on live answers. Root development,
+lint, test, build and start commands all target this application, and `Dockerfile` builds the same
+source for Azure Container Apps.
 
 GitHub Actions runs static checks only. It does not deploy either app. To deploy the platform,
 agents and `app/`, use `deploy.py` in [your own repository](getting-started.md#1-prepare-the-deployment-host).

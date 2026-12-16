@@ -36,6 +36,15 @@ test('a live answer is parsed, timed and tied to its Foundry run, with the tool 
   assert.deepEqual(sent, [['c4.fabric', cid]])
 })
 
+test('Foundry usage is carried with the parsed live answer', async () => {
+  const usage = { input: 120, output: 32, total: 152, reasoning: 9, cached: 45 }
+  const result = await runTurn(options(async () => ({
+    status: 'answered', text: SCRIPTED_ANSWERS['c4.fabric'], toolCalls: [], usage,
+  })))
+  assert.equal(result.status, 'answered')
+  assert.deepEqual(result.status === 'answered' ? result.usage : undefined, usage)
+})
+
 test('every turn sends its own step with a fresh correlation ID; the server picks the variant', async () => {
   const asked: StepId[] = []
   const ids: string[] = []

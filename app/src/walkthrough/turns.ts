@@ -1,11 +1,11 @@
 // Per-step answer state. Asks run concurrently and survive navigation; a result only lands on the
 // ask that started it (its token), so a replay or a reset makes earlier results stale.
-import type { ParsedReply, StepId, ToolCall, TurnResult } from '../live/types.ts'
+import type { ParsedReply, StepId, ToolCall, TurnResult, Usage } from '../live/types.ts'
 
 // tools: the MCP calls Foundry has reported so far (running) or for the whole answer (answered), in call order.
 export type LiveTurn =
   | { status: 'running'; token: number; startedAt: number; tools: ToolCall[] }
-  | { status: 'answered'; reply: ParsedReply; elapsedMs: number; scripted: boolean; responseId?: string; tools: ToolCall[] }
+  | { status: 'answered'; reply: ParsedReply; elapsedMs: number; scripted: boolean; responseId?: string; tools: ToolCall[]; usage?: Usage }
   | { status: 'needs-connection'; connectionUrl: string; elapsedMs: number; server?: string }
   | { status: 'failed'; message: string; detail?: string; elapsedMs: number }
 
@@ -38,7 +38,9 @@ function fromResult(result: TurnResult): LiveTurn {
     case 'answered':
       return {
         status: 'answered', reply: result.reply, elapsedMs: result.elapsedMs, scripted: result.scripted === true,
-        ...(result.responseId ? { responseId: result.responseId } : {}), tools: [...(result.toolCalls ?? [])],
+        ...(result.responseId ? { responseId: result.responseId } : {}),
+        ...(result.usage ? { usage: result.usage } : {}),
+        tools: [...(result.toolCalls ?? [])],
       }
     case 'needs-connection':
       return { status: 'needs-connection', connectionUrl: result.connectionUrl, elapsedMs: result.elapsedMs, ...(result.server ? { server: result.server } : {}) }

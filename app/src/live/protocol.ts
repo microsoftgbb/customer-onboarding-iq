@@ -33,8 +33,16 @@ export interface ToolCall {
   error?: string
 }
 
+export interface Usage {
+  input: number
+  output: number
+  total: number
+  reasoning?: number
+  cached?: number
+}
+
 export type TurnOutcome =
-  | { status: 'answered'; text: string; responseId?: string; toolCalls: ToolCall[] }
+  | { status: 'answered'; text: string; responseId?: string; toolCalls: ToolCall[]; usage?: Usage }
   | { status: 'needs-consent'; consentUrl: string; server?: string; responseId?: string; toolCalls: ToolCall[] }
   | { status: 'failed'; message: string; code?: string; responseId?: string; toolCalls: ToolCall[] }
 
@@ -63,6 +71,16 @@ function text(value: unknown): value is string {
   return typeof value === 'string'
 }
 
+function count(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0
+}
+
+function isUsage(value: unknown): value is Usage {
+  return record(value) && count(value.input) && count(value.output) && count(value.total)
+    && (value.reasoning === undefined || count(value.reasoning))
+    && (value.cached === undefined || count(value.cached))
+}
+
 export function isPublicConfig(value: unknown): value is PublicConfig {
   return record(value) && text(value.tenantId) && GUID.test(value.tenantId) && text(value.clientId) && GUID.test(value.clientId)
     && Array.isArray(value.scopes) && value.scopes.length > 0 && value.scopes.every(text)
@@ -81,7 +99,7 @@ function isOutcome(value: unknown): value is TurnOutcome {
   if (value.responseId !== undefined && !text(value.responseId)) return false
   switch (value.status) {
     case 'answered':
-      return text(value.text)
+      return text(value.text) && (value.usage === undefined || isUsage(value.usage))
     case 'needs-consent':
       return text(value.consentUrl) && (value.server === undefined || text(value.server))
     case 'failed':

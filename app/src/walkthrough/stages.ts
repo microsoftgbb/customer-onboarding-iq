@@ -207,16 +207,13 @@ export function agentStageIndex(step: StepId): number {
   return STAGES.findIndex((stage) => isAgentStage(stage) && stage.step === step)
 }
 
-// The earlier agent stage in the same chapter, shown beside this one by "Compare answers".
-export function comparisonIndex(index: number): number | null {
+// The agent variants in this chapter, shown together by "Compare answers".
+export function comparisonStages(index: number): { index: number; stage: AgentStage }[] {
   const stage = STAGES[index]
-  if (!isAgentStage(stage)) return null
-  for (let other = index - 1; other >= 0; other -= 1) {
-    const candidate = STAGES[other]
-    if (candidate.chapter !== stage.chapter) break
-    if (isAgentStage(candidate)) return other
-  }
-  return null
+  if (!isAgentStage(stage)) return []
+  return STAGES.flatMap((candidate, other) =>
+    isAgentStage(candidate) && candidate.chapter === stage.chapter ? [{ index: other, stage: candidate }] : [],
+  )
 }
 
 // The person a chapter follows: the persona of its first agent step.

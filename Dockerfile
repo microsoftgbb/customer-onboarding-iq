@@ -8,7 +8,6 @@ ARG NPM_REGISTRY=""
 WORKDIR /src
 COPY package.json package-lock.json ./
 COPY app/package.json app/
-COPY app2/package.json app2/
 RUN npm ci --no-audit --no-fund ${NPM_REGISTRY:+--registry=$NPM_REGISTRY}
 COPY index.html ./
 COPY app/ app/
